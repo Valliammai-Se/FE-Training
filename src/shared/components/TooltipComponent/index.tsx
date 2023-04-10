@@ -4,7 +4,7 @@ import { tooltipPosition } from '../../../enums/tooltipPosition'
 
 type TooltipProps={
 title:string,
-arrow?:boolean | { pointAtCenter: boolean },
+arrowPointAtCenter?: boolean ,
 autoAdjustOverflow?:boolean
 color?:string,
 placement?:tooltipPosition,
@@ -16,17 +16,19 @@ const TooltipComponent:FC<TooltipProps>=(props)=> {
     const {
         children,
         title,
-        arrow=true,
         autoAdjustOverflow=true,
         color='blue',
+        arrowPointAtCenter=true,
         placement='top',
         trigger='hover',
         zIndex
     }=props;
   return (
-  <Tooltip title={title}  color={color}  autoAdjustOverflow={autoAdjustOverflow} placement={placement} trigger={trigger} zIndex={zIndex} className="tooltip-component">
+    <div className='tooltip-component'>
+  <Tooltip title={title}  arrowPointAtCenter={arrowPointAtCenter} color={color}  autoAdjustOverflow={autoAdjustOverflow} placement={placement} trigger={trigger} zIndex={zIndex}>
     {children}
   </Tooltip>
+  </div>
   )
 }
 

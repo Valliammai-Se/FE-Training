@@ -23,7 +23,7 @@ const  TimeLineComponent:FC<TimeLineProps> =(props)=>{
         pending={pending}
         reverse={reverse}
         pendingDot={pendingDot} >
-            {items.map((item,index)=><Timeline.Item key={index} label={item.label} >{item.children}</Timeline.Item>)}
+            {items.map((item,index)=><Timeline.Item key={index} label={item.label} dot={item.dot}>{item.children}</Timeline.Item>)}
         </Timeline>
 
 
