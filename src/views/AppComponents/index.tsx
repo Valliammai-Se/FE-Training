@@ -1,4 +1,4 @@
-import { Button, Space } from 'antd';
+import { Button, Space, Col, Row } from 'antd';
 import { Form, Formik } from 'formik';
 import React, { FC, useState } from 'react';
 import InputField from '../../shared/components/InputField';
@@ -12,11 +12,15 @@ import './appComponents.scss';
 import { tooltipPosition } from '../../enums/tooltipPosition';
 import Drawer from '../../shared/components/Drawer';
 import timelines from './timelines';
+import BreadcrumbComponent from "../../shared/components/BreadcrumbComponent";
+import CustomAvatar from "../../shared/components/CustomAvatar";
+import SearchComponent from "../../shared/components/SearchComponent";
 
 const AppComponents: FC = () => {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
   const OpenCloseDrawer = () => setIsDrawerOpen(!isDrawerOpen);
+  const [searchValue, setSearchValue] = useState('');
   return (
     <div className='app-components'>
       <div>
@@ -43,6 +47,7 @@ const AppComponents: FC = () => {
       <div>
         <Tabs items={tabs} />
       </div>
+      <BreadcrumbComponent routes={[{title: 'Home'},{title:<>App Components</>}]}/>
       <Formik initialValues={{}} onSubmit={() => {}}>
         <Form>
           <InputField
@@ -59,6 +64,14 @@ const AppComponents: FC = () => {
           </div>
         </Form>
       </Formik>
+      <SearchComponent 
+        setSearchValue={setSearchValue}
+        searchValue={searchValue}
+        onSearch={() => {}}
+      />
+      <CustomAvatar name="named avatar" size="small" />
+      <CustomAvatar name="testing asdames" size="large" />
+      {/* <CustomAvatar name="testing names" /> */}
     </div>
   );
 };
