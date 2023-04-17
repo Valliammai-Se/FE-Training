@@ -8,7 +8,7 @@ interface SearchComponentProps {
     setSearchValue: Function;
 }
 
-const SearchComponent: FC<SearchComponentProps> = (props) => {
+const SearchField: FC<SearchComponentProps> = (props) => {
     const { onSearch, searchValue,setSearchValue } = props;
 
     return (
@@ -25,4 +25,4 @@ const SearchComponent: FC<SearchComponentProps> = (props) => {
     )
 }
 
-export default SearchComponent;
+export default SearchField;

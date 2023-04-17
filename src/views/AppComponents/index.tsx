@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { Button, Space, Col, Row } from 'antd';
 import { Form, Formik } from 'formik';
 import React, { FC, useState } from 'react';
@@ -15,10 +16,21 @@ import timelines from './timelines';
 import BreadcrumbComponent from "../../shared/components/BreadcrumbComponent";
 import CustomAvatar from "../../shared/components/CustomAvatar";
 import SearchComponent from "../../shared/components/SearchComponent";
+=======
+import { Button, Col, Row } from "antd";
+import { Form, Formik } from "formik";
+import React, { FC, useState } from "react";
+import BreadCrumb from "../../shared/components/BreadCrumb";
+import CustomAvatar from "../../shared/components/CustomAvatar";
+import InputField from "../../shared/components/InputField";
+import SearchField from "../../shared/components/SearchField";
+import "./appComponents.scss";
+>>>>>>> nomenclature fixes
 
 const AppComponents: FC = () => {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
+<<<<<<< HEAD
   const OpenCloseDrawer = () => setIsDrawerOpen(!isDrawerOpen);
   const [searchValue, setSearchValue] = useState('');
   return (
@@ -49,6 +61,19 @@ const AppComponents: FC = () => {
       </div>
       <BreadcrumbComponent routes={[{title: 'Home'},{title:<>App Components</>}]}/>
       <Formik initialValues={{}} onSubmit={() => {}}>
+=======
+interface AppComponentsProps { }
+
+const AppComponents: FC<AppComponentsProps> = (props) => {
+  const { } = props;
+  
+  const [searchValue, setSearchValue] = useState('');
+  return (
+    <div className="app-components">
+      <BreadCrumb routes={[{title: 'Home'},{title:<>App Components</>}]}/>
+      <h1 className="text-center text-decoration">App Components</h1>
+      <Formik initialValues={{}} onSubmit={() => { }}>
+>>>>>>> nomenclature fixes
         <Form>
           <InputField
             type={INPUT_TYPE.TEXT}
@@ -64,7 +89,7 @@ const AppComponents: FC = () => {
           </div>
         </Form>
       </Formik>
-      <SearchComponent 
+      <SearchField
         setSearchValue={setSearchValue}
         searchValue={searchValue}
         onSearch={() => {}}

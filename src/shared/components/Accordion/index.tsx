@@ -1,7 +1,7 @@
 import { Collapse } from 'antd';
 import React from 'react'
 
-type Props = {
+type AccordionProps = {
   accordionList: AccordionType[];
 }
 
@@ -13,7 +13,7 @@ type AccordionType = {
 
 const { Panel } = Collapse;
 
-function AccordionComponent({accordionList}: Props) {
+const Accordion = ({accordionList}: AccordionProps) => {
   return (
     <Collapse accordion>
     {accordionList.map((item) => 
@@ -25,4 +25,4 @@ function AccordionComponent({accordionList}: Props) {
   );
 }
 
-export default AccordionComponent
+export default Accordion

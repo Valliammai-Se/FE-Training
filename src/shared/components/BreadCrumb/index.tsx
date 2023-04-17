@@ -1,7 +1,7 @@
-import { Breadcrumb, Dropdown, MenuProps } from 'antd'
+import { Breadcrumb, Dropdown } from 'antd'
 import React, { MouseEventHandler, ReactNode } from 'react'
 
-type Props = {
+type BreadCrumbProps = {
   routes: RouteItemType[]
 }
 
@@ -12,7 +12,7 @@ type RouteItemType = {
   title	: ReactNode | string;
 }
 
-function BreadcrumbComponent({routes}: Props) {
+const BreadCrumb = ({routes}: BreadCrumbProps) => {
   return (
     <div>
        <Breadcrumb>
@@ -25,4 +25,4 @@ function BreadcrumbComponent({routes}: Props) {
   )
 }
 
-export default BreadcrumbComponent
+export default BreadCrumb
