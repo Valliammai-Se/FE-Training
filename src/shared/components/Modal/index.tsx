@@ -1,6 +1,6 @@
 import React from 'react'
-import * as Components from 'antd'
-import { Modal as CustomModal, Button } from 'antd';
+import { Modal as CustomModal} from 'antd';
+import './Modal.scss'
 
 interface Props {
   children?: React.ReactNode
@@ -25,11 +25,11 @@ handleOk (optional) - pass an async function: to be used for executing async ope
 */
 const Modal: React.FC<Props> = ({ children, closeModal, state, modalTitle, width, handleOk, footer }: Props) => {
   return (
-    <>
+    <div className='modal-container'>
       <CustomModal width={width ?? width} footer={footer??footer} title={modalTitle ? modalTitle : ''} visible={state} onOk={handleOk ? handleOk :closeModal} onCancel={closeModal}>
         {children}
       </CustomModal>
-    </>
+    </div>
   )
 }
 

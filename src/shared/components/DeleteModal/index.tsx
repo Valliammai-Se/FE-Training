@@ -1,11 +1,11 @@
-import React, { Children } from 'react'
+import React from 'react'
 import { ExclamationCircleFilled } from '@ant-design/icons';
 import { Modal } from 'antd'
 
 interface Props {
   children:JSX.Element
 }
-const DeleteModal = ({children}:Props) => {
+const DeleteModal:React.FC<Props> = ({children}:Props) => {
   const {confirm} = Modal;
   const showDeleteConfirm = () => {
     confirm({

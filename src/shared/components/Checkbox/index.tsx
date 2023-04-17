@@ -2,6 +2,7 @@ import React from 'react'
 import {Checkbox as CustomCheckbox} from 'antd';
 import type { CheckboxChangeEvent } from 'antd/es/checkbox';
 import { CheckboxValueType } from 'antd/lib/checkbox/Group';
+import './Checkbox.scss';
 
 interface CheckboxProps {
   children?:React.ReactNode
@@ -33,13 +34,12 @@ const Checkbox = ({children, group,  checked,options,disabled, indeterminate, de
   }
 
   // Example: Handling group checkbox
-  console.log("checked: ",checkedList);
   const onChange = (list: CheckboxValueType[]) => {
     setCheckedList(list);
   };
 
   return (
-    <>
+    <div className='checkbox-container'>
     {group ? 
     
     (<CustomCheckbox.Group 
@@ -54,7 +54,7 @@ const Checkbox = ({children, group,  checked,options,disabled, indeterminate, de
     onChange={handleSingleCheckox}>
       {children}
     </CustomCheckbox>)}
-    </>
+    </div>
   )
 }
 

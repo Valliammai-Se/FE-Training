@@ -1,8 +1,6 @@
 import React from 'react'
-import { UploadOutlined } from '@ant-design/icons';
 import type { UploadProps } from 'antd';
-import {InboxOutlined} from '@ant-design/icons';
-import { Button, message, Upload } from 'antd';
+import { message, Upload } from 'antd';
 import './FileUpload.scss';
 
 
@@ -19,7 +17,7 @@ interface FileUploadProps {
 
 // Props for generic upload with a button: child component 
 // Props for DragnDrop:dragdrop, uploadIcon, uploadText, uploadHint, fileTypes
-const FileUpload = ({children, actionURL, dragdrop, uploadIcon, uploadText, uploadHint, fileTypes}: FileUploadProps) => {
+const FileUpload:React.FC<FileUploadProps> = ({children, actionURL, dragdrop, uploadIcon, uploadText, uploadHint, fileTypes}: FileUploadProps) => {
   const {Dragger} = Upload;
   console.log('file types: ',fileTypes);
   const propsDragDrop: UploadProps = {
