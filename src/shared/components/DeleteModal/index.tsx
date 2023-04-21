@@ -3,9 +3,11 @@ import { ExclamationCircleFilled } from '@ant-design/icons';
 import { Modal } from 'antd'
 
 interface Props {
-  children:JSX.Element
+  children:React.ReactNode
+  onOk?:()=>void
+  onCancel?:()=>void
 }
-const DeleteModal:React.FC<Props> = ({children}:Props) => {
+const DeleteModal:React.FC<Props> = ({children, onOk, onCancel}:Props) => {
   const {confirm} = Modal;
   const showDeleteConfirm = () => {
     confirm({
@@ -15,12 +17,8 @@ const DeleteModal:React.FC<Props> = ({children}:Props) => {
       okText: 'Yes',
       okType: 'danger',
       cancelText: 'No',
-      onOk() {
-        console.log('OK');
-      },
-      onCancel() {
-        console.log('Cancel');
-      },
+      onOk,
+      onCancel,
     });
   };
   
