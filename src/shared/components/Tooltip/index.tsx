@@ -1,4 +1,4 @@
-import { Tooltip } from 'antd'
+import { Tooltip as AntdTooltip} from 'antd'
 import React,{FC} from 'react'
 import { tooltipPosition } from '../../../enums/tooltipPosition'
 
@@ -12,7 +12,7 @@ trigger?:'hover' | 'focus' | 'click',
 zIndex?:number,
 children:JSX.Element
 }
-const TooltipComponent:FC<TooltipProps>=(props)=> {
+const Tooltip:FC<TooltipProps>=(props)=> {
     const {
         children,
         title,
@@ -25,11 +25,11 @@ const TooltipComponent:FC<TooltipProps>=(props)=> {
     }=props;
   return (
     <div className='tooltip-component'>
-  <Tooltip title={title}  arrowPointAtCenter={arrowPointAtCenter} color={color}  autoAdjustOverflow={autoAdjustOverflow} placement={placement} trigger={trigger} zIndex={zIndex}>
+  <AntdTooltip title={title}  arrowPointAtCenter={arrowPointAtCenter} color={color}  autoAdjustOverflow={autoAdjustOverflow} placement={placement} trigger={trigger} zIndex={zIndex}>
     {children}
-  </Tooltip>
+  </AntdTooltip>
   </div>
   )
 }
 
-export default TooltipComponent;
+export default Tooltip;

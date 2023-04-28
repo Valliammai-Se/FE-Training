@@ -1,10 +1,10 @@
 import React,{CSSProperties, FC,ReactNode} from 'react';
-import {Tabs} from 'antd';
+import {Tabs as AntdTabs} from 'antd';
 
 type tabItems={
    closeIcon?:ReactNode,
    disabled?:boolean,
-   forceREnder?:boolean,
+   forceRender?:boolean,
    key:string,
    label:ReactNode,
    children:ReactNode 
@@ -18,19 +18,20 @@ defaultActiveKey?:string,
 hideAdd?:boolean,
 items:tabItems[],
 moreIcon?:ReactNode,
-populClassName?:string,
 tabBarGutter?:number,
 tabBarStyle?:CSSProperties,
 tabPosition?:"top" | "bottom" | "right" | "left",
 type?:"line" | "card" | "editable-card",
-onEdit:()=>void,
+onEdit?:()=>void,
 }
-const TabComponent:FC<TabsProps>=(props)=> {
-    const {items, type="line" , tabPosition="top"} = props;
-return <Tabs type={type} tabPosition={tabPosition}>
-    {items.map((item,key)=><Tabs.TabPane tab={item.label} key={item.key}>{item.children}</Tabs.TabPane>)}
-</Tabs>;
+const Tabs:FC<TabsProps>=(props)=> {
+    const {items, type="line" , tabPosition="top",activeKey,moreIcon,defaultActiveKey,addIcon,hideAdd,centered,tabBarGutter,onEdit,tabBarStyle,} = props;
+return <div className='tabs__component'>
+<AntdTabs type={type} tabPosition={tabPosition} moreIcon={moreIcon}  tabBarGutter={tabBarGutter} tabBarStyle={tabBarStyle} activeKey={activeKey} defaultActiveKey={defaultActiveKey} addIcon={addIcon} hideAdd={hideAdd} centered={centered} onEdit={onEdit}>
+    {items.map((item,_)=><AntdTabs.TabPane tab={item.label} key={item.key}>{item.children}</AntdTabs.TabPane>)}
+</AntdTabs>
+</div>
 }
 
 
-export default TabComponent;
+export default Tabs;

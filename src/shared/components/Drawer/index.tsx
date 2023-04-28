@@ -1,4 +1,4 @@
-import { Drawer, DrawerProps } from 'antd'
+import { Drawer as AntdDrawer, DrawerProps } from 'antd'
 import React, { ReactNode,FC } from 'react'
 
 type drawerProps = {
@@ -14,13 +14,13 @@ type drawerProps = {
   children: JSX.Element,
   placement?: 'top' | 'bottom' | 'left' | 'right'
 }
-const DrawerComponent:FC<drawerProps>=(props)=> {
+const Drawer:FC<drawerProps>=(props)=> {
   const { title, width, closable = true, onClose, open = false, closeIcon, footer, size = 'default', zIndex, placement = 'right', children } = props
   return (
-    <Drawer title={title} width={width} closable={closable} onClose={onClose} zIndex={zIndex} placement={placement} visible={open} size={size} closeIcon={closeIcon} footer={footer}>
+    <AntdDrawer title={title} width={width} closable={closable} onClose={onClose} zIndex={zIndex} placement={placement} visible={open} size={size} closeIcon={closeIcon} footer={footer}>
       {children}
-    </Drawer>
+    </AntdDrawer>
   )
 }
 
-export default DrawerComponent;
+export default Drawer;

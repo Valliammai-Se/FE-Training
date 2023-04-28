@@ -1,4 +1,4 @@
-import { Timeline } from 'antd';
+import { Timeline  as AntdTimeline} from 'antd';
 import React, { ReactNode,FC } from 'react';
 type itemsType = {
     label: ReactNode,
@@ -8,7 +8,7 @@ type itemsType = {
     color?: string
 }
 
-interface TimeLineProps {
+interface TimelineProps {
     mode?: 'left' | 'right' | 'alternate',
     items: itemsType[],
     pending?: boolean | ReactNode,
@@ -16,18 +16,18 @@ interface TimeLineProps {
     pendingDot?: ReactNode,
 }
 
-const  TimeLineComponent:FC<TimeLineProps> =(props)=>{
+const  TimelineComponent:FC<TimelineProps> =(props)=>{
     const { mode = 'left', items, pending, reverse, pendingDot } = props
-    return <Timeline
+    return <AntdTimeline
         mode={mode}
         pending={pending}
         reverse={reverse}
         pendingDot={pendingDot} >
-            {items.map((item,index)=><Timeline.Item key={index} label={item.label} dot={item.dot}>{item.children}</Timeline.Item>)}
-        </Timeline>
+            {items.map((item,index)=><AntdTimeline.Item key={index} label={item.label} dot={item.dot}>{item.children}</AntdTimeline.Item>)}
+        </AntdTimeline>
 
 
 }
 
 
-export default TimeLineComponent;
+export default TimelineComponent;
