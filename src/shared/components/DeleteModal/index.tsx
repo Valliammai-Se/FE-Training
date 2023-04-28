@@ -1,14 +1,18 @@
-import React from 'react'
+import React from 'react';
 import { ExclamationCircleFilled } from '@ant-design/icons';
-import { Modal } from 'antd'
+import { Modal } from 'antd';
 
-interface Props {
-  children:React.ReactNode
-  onOk?:()=>void
-  onCancel?:()=>void
+interface DeleteModalProps {
+  children: React.ReactNode;
+  onOk?: () => void;
+  onCancel?: () => void;
 }
-const DeleteModal:React.FC<Props> = ({children, onOk, onCancel}:Props) => {
-  const {confirm} = Modal;
+const DeleteModal: React.FC<DeleteModalProps> = ({
+  children,
+  onOk,
+  onCancel,
+}: DeleteModalProps) => {
+  const { confirm } = Modal;
   const showDeleteConfirm = () => {
     confirm({
       title: 'Are you sure delete this task?',
@@ -21,12 +25,8 @@ const DeleteModal:React.FC<Props> = ({children, onOk, onCancel}:Props) => {
       onCancel,
     });
   };
-  
-  return (
-    <div  onClick={showDeleteConfirm}>
-      {children}
-    </div>
-  )
-}
 
-export default DeleteModal
+  return <div onClick={showDeleteConfirm}>{children}</div>;
+};
+
+export default DeleteModal;
