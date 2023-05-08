@@ -16,7 +16,7 @@ interface TimelineProps {
     pendingDot?: ReactNode,
 }
 
-const  TimelineComponent:FC<TimelineProps> =(props)=>{
+const  Timeline:FC<TimelineProps> =(props)=>{
     const { mode = 'left', items, pending, reverse, pendingDot } = props
     return <AntdTimeline
         mode={mode}
@@ -30,4 +30,4 @@ const  TimelineComponent:FC<TimelineProps> =(props)=>{
 }
 
 
-export default TimelineComponent;
+export default Timeline;

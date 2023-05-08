@@ -1,6 +1,6 @@
 import { Tooltip as AntdTooltip} from 'antd'
 import React,{FC} from 'react'
-import { tooltipPosition } from '../../../enums/tooltipPosition'
+import { tooltipPosition } from 'enums/tooltipPosition'
 
 type TooltipProps={
 title:string,
