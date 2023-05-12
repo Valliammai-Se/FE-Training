@@ -1,7 +1,7 @@
 import { Button } from "antd";
 import { Form, Formik } from "formik";
 import React, { FC } from "react";
-import InputField from "shared/components/InputField";
+import InputField from "../../shared/components/InputField";
 
 
 import "./appComponents.scss";
