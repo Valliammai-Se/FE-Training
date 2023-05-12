@@ -96,6 +96,7 @@ const AppComponents: FC<AppComponentsProps> = (props) => {
       />
       <CustomAvatar name="named avatar" size="small" />
       <CustomAvatar name="testing asdames" size="large" />
+      <CustomAvatar name="" size="large" />
       {/* <CustomAvatar name="testing names" /> */}
     </div>
   );

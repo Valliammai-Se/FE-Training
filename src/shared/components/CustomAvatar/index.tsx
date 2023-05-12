@@ -21,8 +21,8 @@ const CustomAvatar = ({ name, size }: { name: string | undefined, size?: "small"
       return `avatar-bg-color--${numberFromText(getNameInitials(text)) % 18}`
   } 
   return (
-    <Avatar size={size} className={name ? getColor(name) : "U"}>
-      {(name) ? getNameInitials(name) : "U"}
+    <Avatar size={size} className={name ? getColor(name): "avatar-bg-color--1" }>
+      {(name) ? getNameInitials(name) : "NA"}
     </Avatar>
   )
 }
