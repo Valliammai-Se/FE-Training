@@ -1,16 +1,16 @@
 import React, { FC } from 'react'
-import { Switch } from 'antd'
+import { Switch as AntdSwitch} from 'antd'
 import { Field } from 'formik'
-import "./switchComponent.scss"
+import "./switch.scss"
 import { SwitchChangeEventHandler } from 'antd/lib/switch'
 
-interface SwitchComponentProps {
+interface SwitchProps {
     name?: string
     checked?: boolean
     onChange?: SwitchChangeEventHandler
 }
 
-const SwitchComponent: FC<SwitchComponentProps> = (props) => {
+const Switch: FC<SwitchProps> = (props) => {
 
     const {
         name,
@@ -21,7 +21,7 @@ const SwitchComponent: FC<SwitchComponentProps> = (props) => {
     return (
         <Field name={name}>
             {({field}:any) => <div className="switch-component">
-                <Switch
+                <AntdSwitch
                     {...field}
                     checked={checked}
                     onChange={onChange}
@@ -31,4 +31,4 @@ const SwitchComponent: FC<SwitchComponentProps> = (props) => {
     )
 }
 
-export default SwitchComponent
+export default Switch
