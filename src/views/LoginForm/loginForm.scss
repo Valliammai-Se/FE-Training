@@ -1,0 +1,11 @@
+@import "src/styles/variables";
+
+.login-form {
+    padding: 20px;
+
+    form {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+}
