@@ -5,7 +5,7 @@ import renderWithContext from "../../shared/utils/renderWithContext";
 import * as router from "react-router";
 import { AppRoutes } from "../../routes/routeConstants/appRoutes";
 
-describe("LoginForm", () => {
+describe("<LoginForm />", () => {
   it("Welcome should be in the document", () => {
     // Arrange
     renderWithContext(<LoginForm />);
