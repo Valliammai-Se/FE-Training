@@ -4,7 +4,7 @@ import { Field } from 'formik'
 import "./switchComponent.scss"
 import { SwitchChangeEventHandler } from 'antd/lib/switch'
 
-interface SwitchComponentProps {
+export interface SwitchComponentProps {
     name?: string
     checked?: boolean
     onChange?: SwitchChangeEventHandler
