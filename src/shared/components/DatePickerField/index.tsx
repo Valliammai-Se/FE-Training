@@ -1,67 +1,47 @@
-import React, { FC } from 'react'
-import "./datePickerField.scss"
-import { DatePicker } from "antd";
-import { ErrorMessage, Field } from "formik";
+import React from "react";
+import {
+  DatePicker as AntDatePicker,
+  DatePickerProps as AntDatePickerProps,
+} from "antd";
+import "./datePickerField.scss";
+import { ErrorMessage, Field, useField } from "formik";
 import Error from "../Error";
-import moment from "moment";
 
-interface DatePickerFieldProps {
-    name: string;
-    title?: string;
-    placeholder?: string;
-    value?: string;
-    onChange: (value: any, dateString: string) => void;
-    disabled?: boolean;
-    format?: string;
+const DATE_FORMAT = "YYYY-MM-DD";
+
+interface DatePickerProps {
+  name: string;
+  title?: string;
 }
 
-const DatePickerField: FC<DatePickerFieldProps> = (props) => {
-    const {
-        name,
-        title,
-        placeholder,
-        onChange,
-        value,
-        disabled,
-        format = "YYYY-MM-DD",
-    } = props;
+const DatePicker = ({
+  title,
+  ...props
+}: DatePickerProps & AntDatePickerProps) => {
+  return (
+    <div className={`datepicker-field`}>
+      {title && <div className="dropdown-field__title">{title}</div>}
+      <AntDatePicker {...props} />
+    </div>
+  );
+};
 
-    function range(start: number, end: number) {
-        const result = [];
-        for (let i = start; i < end; i++) {
-            result.push(i);
-        }
-        return result;
-    }
+const DatePickerWithFormik = (props: DatePickerProps & AntDatePickerProps) => {
+  const [, , { setValue }] = useField(props.name);
 
-    return (
-        <Field name={name}>
-            {() => {
-                return (
-                    <div className={`datepicker-field`}>
-                        {title && (
-                            <div className="dropdown-field__title">{title}</div>
-                        )}
-                        <DatePicker
-                            format={format}
-                            disabled={disabled}
-                            placeholder={placeholder}
-                            onChange={onChange}
-                            value={value ? moment(value) : null}
-                        />
-                        <ErrorMessage name={name}>
-                            {(message: string) => (
-                                // @ts-ignore
-                                <Error className={`${name}__error`}
-                                    message={message}
-                                />
-                            )}
-                        </ErrorMessage>
-                    </div>
-                );
-            }}
-        </Field>
-    )
-}
+  const handleChange: AntDatePickerProps["onChange"] = (date) =>
+    setValue(date?.format(DATE_FORMAT));
 
-export default DatePickerField;
+  return (
+    <>
+      <Field component={DatePicker} onChange={handleChange} {...props} />
+      <ErrorMessage name={props.name}>
+        {(message) => <Error message={message} />}
+      </ErrorMessage>
+    </>
+  );
+};
+
+DatePicker.Formik = DatePickerWithFormik;
+
+export default DatePicker;
