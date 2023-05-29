@@ -1,51 +1,48 @@
-import React from "react";
-import { Select } from "antd";
-import styles from "./dropdownField.module.scss";
-import { Field, ErrorMessage } from "formik";
+import React, { ComponentProps } from "react";
+import { Select, SelectProps } from "antd";
+import { Field, ErrorMessage, useField } from "formik";
 import Error from "../Error";
-import { SharedComponentsConstants } from "../../../constants/sharedComponents";
-import { BaseOptionType } from "antd/lib/select";
-import { valueType } from "antd/lib/statistic/utils";
+import { BaseOptionType, DefaultOptionType } from "rc-select/lib/Select";
 
-interface DropdownFieldProps {
+import "./dropdownField.scss";
+
+interface DropdownProps<
+  ValueType,
+  OptionType extends BaseOptionType | DefaultOptionType = DefaultOptionType
+> extends SelectProps<ValueType, OptionType> {
   name: string;
-  options?: BaseOptionType[];
   title?: string;
-  placeholder?: string;
-  value?: valueType;
-  mode?: "multiple" | "tags";
-  onChange?: (value: valueType, option: BaseOptionType) => void;
 }
 
-function DropdownField(props: DropdownFieldProps) {
-  const { name, title, options, placeholder, onChange, value, mode } = props;
+const Dropdown = <
+  ValueType,
+  OptionType extends BaseOptionType | DefaultOptionType = DefaultOptionType
+>({
+  title,
+  ...props
+}: DropdownProps<ValueType, OptionType>) => (
+  <div className={`dropdown-field`}>
+    {title && <div className="dropdown-field__title">{title}</div>}
+    <Select {...props} />
+  </div>
+);
+
+const DropdownWithFormik = (props: ComponentProps<typeof Dropdown>) => {
+  const [, , { setValue }] = useField(props.name);
+
+  const handleChange: ComponentProps<typeof Dropdown>["onChange"] = (value) =>
+    setValue(value);
 
   return (
-    <Field name={name}>
-      {() => {
-        return (
-          <div className={styles[`dropdown-field`]}>
-            {title && (
-              <div className={styles["dropdown-field__title"]}>{title}</div>
-            )}
-            <Select
-              options={options}
-              placeholder={
-                placeholder ?? SharedComponentsConstants.SELECT_PLACEHOLDER
-              }
-              onChange={onChange}
-              allowClear
-              value={value}
-              mode={mode}
-            />
-            <ErrorMessage name={name}>
-              {(message: string) => <Error message={message} />}
-            </ErrorMessage>
-          </div>
-        );
-      }}
-    </Field>
+    <>
+      <Field component={Dropdown} onChange={handleChange} {...props} />
+      <ErrorMessage name={props.name}>
+        {(message) => <Error message={message} />}
+      </ErrorMessage>
+    </>
   );
-}
+};
 
-export default DropdownField;
+Dropdown.Formik = DropdownWithFormik;
+
+export default Dropdown;
