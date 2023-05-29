@@ -6,6 +6,7 @@ import "./appComponents.scss";
 import DatePicker from "../../shared/components/DatePickerField";
 import Dropdown from "../../shared/components/DropdownField";
 import { Gender } from "../../enums/genders.enum";
+import OTPField from "../../shared/components/OTPField";
 
 interface AppComponentsProps {}
 
@@ -14,7 +15,7 @@ const AppComponents: FC<AppComponentsProps> = (props) => {
   return (
     <div className="app-components">
       <h1 className="text-center text-decoration">App Components</h1>
-      <Formik initialValues={{ startDate: "", gender: "" }} onSubmit={() => {}}>
+      <Formik initialValues={{ startDate: "", gender: "", otp: "" }} onSubmit={() => {}}>
         <Form>
           <Space direction="vertical">
             <InputField
@@ -31,6 +32,7 @@ const AppComponents: FC<AppComponentsProps> = (props) => {
                 { label: "Female", value: Gender.FEMALE },
               ]}
             />
+            <OTPField.Formik name="otp" />
             <div className="mt-5">
               <Button type="primary" className="mr-4">
                 Primary Button

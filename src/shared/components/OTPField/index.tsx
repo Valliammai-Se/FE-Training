@@ -1,36 +1,37 @@
-import React, { FC } from "react";
-import OtpInput from "react-otp-input";
-import { Field } from "formik";
-import "./otpField.scss"
+import React from "react";
+import OtpInput, { OtpInputProps } from "react-otp-input";
+import { ErrorMessage, Field, useField } from "formik";
+import Error from "../Error";
 
-interface OTPFieldProps {
-	name?: string
-	value?: string
-	numInputs?: number
-	onChange?: (value: string) => void
+import "./otpField.scss";
+
+interface OTPFieldProps extends Omit<OtpInputProps, "numInputs"> {
+  numInputs?: number;
 }
 
-const OTPField: FC<OTPFieldProps> = (props) => {
-	const {
-		name,
-		value,
-		onChange,
-		numInputs = 6,
-	} = props;
+interface OTPFieldFormikProps extends Partial<OTPFieldProps> {
+  name: string;
+}
 
-	return (
-		<Field name={name}>
-			{() => <div className="otp__container">
-				<OtpInput
-					className="otp-field"
-					value={value}
-					onChange={onChange}
-					numInputs={numInputs}
-				/>
-			</div>}
-		</Field>
-	);
+const OTPField = ({ numInputs = 6, ...props }: OTPFieldProps) => (
+  <div className="otp__container">
+    <OtpInput className="otp-field" numInputs={numInputs} {...props} />
+  </div>
+);
+
+const OTPFieldWithFormik = ({ name, ...props }: OTPFieldFormikProps) => {
+  const [{ value }, , { setValue }] = useField<string>(name);
+
+  return (
+    <>
+      <Field as={OTPField} onChange={setValue} value={value} {...props} />
+      <ErrorMessage name={name}>
+        {(msg) => <Error message={msg} />}
+      </ErrorMessage>
+    </>
+  );
 };
 
-export default OTPField;
+OTPField.Formik = OTPFieldWithFormik;
 
+export default OTPField;
