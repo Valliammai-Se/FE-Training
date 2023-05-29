@@ -1,18 +1,17 @@
 import React from "react";
 import { Formik } from "formik";
-import SwitchComponent, { SwitchComponentProps } from ".";
+import Switch, { SwitchProps } from ".";
 import renderWithContext from "../../utils/renderWithContext";
 import { screen } from "@testing-library/react";
 
-const getFormikWrappedField = (props?: Omit<SwitchComponentProps, "name">) => (
-  <Formik initialValues={{ checked: false }} onSubmit={jest.fn()}>
-    <SwitchComponent name="available" {...props} />
+const getFormikWrappedField = (props?: Omit<SwitchProps, "name">) => (
+  <Formik initialValues={{ active: false }} onSubmit={jest.fn()}>
+    <Switch.Formik name="active" {...props} />
   </Formik>
 );
 
 describe("<SwitchComponent />", () => {
   it("Should onChange when clicked", async () => {
-    // Arrange
     const mockChangeHandler = jest.fn();
     const { user } = renderWithContext(
       getFormikWrappedField({ onChange: mockChangeHandler })

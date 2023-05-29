@@ -1,34 +1,40 @@
-import React, { FC } from 'react'
-import { Switch } from 'antd'
-import { Field } from 'formik'
-import "./switchComponent.scss"
-import { SwitchChangeEventHandler } from 'antd/lib/switch'
+import React from "react";
+import { Switch as AntSwitch, SwitchProps as AntSwitchProps } from "antd";
+import { ErrorMessage, Field, useField } from "formik";
+import "./switchComponent.scss";
+import Error from "../Error";
 
-export interface SwitchComponentProps {
-    name?: string
-    checked?: boolean
-    onChange?: SwitchChangeEventHandler
+export interface SwitchProps extends AntSwitchProps {}
+
+export interface SwitchFormikProps extends SwitchProps {
+  name: string;
 }
 
-const SwitchComponent: FC<SwitchComponentProps> = (props) => {
+const Switch = (props: SwitchProps) => (
+  <div className="switch-component">
+    <AntSwitch {...props} />
+  </div>
+);
 
-    const {
-        name,
-        checked,
-        onChange,
-    } = props
+const SwitchWithFormik = ({ name, ...props }: SwitchFormikProps) => {
+  const [{ value }, , { setValue }] = useField(name);
 
-    return (
-        <Field name={name}>
-            {({field}:any) => <div className="switch-component">
-                <Switch
-                    {...field}
-                    checked={checked}
-                    onChange={onChange}
-                />
-            </div>}
-        </Field>
-    )
-}
+  return (
+    <>
+      <Field
+        as={Switch}
+        checked={value}
+        name={name}
+        onChange={setValue}
+        {...props}
+      />
+      <ErrorMessage name={name}>
+        {(msg) => <Error message={msg} />}
+      </ErrorMessage>
+    </>
+  );
+};
 
-export default SwitchComponent
+Switch.Formik = SwitchWithFormik;
+
+export default Switch;
