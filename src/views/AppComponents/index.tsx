@@ -4,12 +4,8 @@ import React, { FC } from "react";
 import InputField from "../../shared/components/InputField";
 import "./appComponents.scss";
 import DatePicker from "../../shared/components/DatePickerField";
-
-const options = [
-  { label: "Apple", value: "Apple" },
-  { label: "Pear", value: "Pear" },
-  { label: "Orange", value: "Orange" },
-];
+import Dropdown from "../../shared/components/DropdownField";
+import { Gender } from "../../enums/genders.enum";
 
 interface AppComponentsProps {}
 
@@ -18,7 +14,7 @@ const AppComponents: FC<AppComponentsProps> = (props) => {
   return (
     <div className="app-components">
       <h1 className="text-center text-decoration">App Components</h1>
-      <Formik initialValues={{ startDate: "" }} onSubmit={() => {}}>
+      <Formik initialValues={{ startDate: "", gender: "" }} onSubmit={() => {}}>
         <Form>
           <Space direction="vertical">
             <InputField
@@ -27,6 +23,14 @@ const AppComponents: FC<AppComponentsProps> = (props) => {
               placeholder="Enter some text"
             />
             <DatePicker.Formik name="startDate" />
+            <Dropdown.Formik
+              name="gender"
+              placeholder="Choose Gender"
+              options={[
+                { label: "Male", value: Gender.MALE },
+                { label: "Female", value: Gender.FEMALE },
+              ]}
+            />
             <div className="mt-5">
               <Button type="primary" className="mr-4">
                 Primary Button
