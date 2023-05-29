@@ -7,6 +7,7 @@ import DatePicker from "../../shared/components/DatePickerField";
 import Dropdown from "../../shared/components/DropdownField";
 import { Gender } from "../../enums/genders.enum";
 import OTPField from "../../shared/components/OTPField";
+import RadioButton from "../../shared/components/RadioComponent";
 
 interface AppComponentsProps {}
 
@@ -15,7 +16,10 @@ const AppComponents: FC<AppComponentsProps> = (props) => {
   return (
     <div className="app-components">
       <h1 className="text-center text-decoration">App Components</h1>
-      <Formik initialValues={{ startDate: "", gender: "", otp: "" }} onSubmit={() => {}}>
+      <Formik
+        initialValues={{ startDate: "", gender: "", otp: "", framework: "" }}
+        onSubmit={() => {}}
+      >
         <Form>
           <Space direction="vertical">
             <InputField
@@ -31,6 +35,14 @@ const AppComponents: FC<AppComponentsProps> = (props) => {
                 { label: "Male", value: Gender.MALE },
                 { label: "Female", value: Gender.FEMALE },
               ]}
+            />
+            <RadioButton.Formik
+              name="framework"
+              options={[
+                { label: "React", value: "react" },
+                { label: "Angular", value: "angular" },
+              ]}
+              label="Category"
             />
             <OTPField.Formik name="otp" />
             <div className="mt-5">

@@ -1,36 +1,26 @@
-import React, { FC } from 'react'
-import "./radioComponent.scss"
-import { Radio, CheckboxOptionType, RadioChangeEvent } from "antd";
-import { Field } from 'formik';
+import React, { ComponentProps } from "react";
+import { Radio, Space } from "antd";
+import { Field } from "formik";
 
-interface RadioComponentProps {
-    name: string
-    value?: string | number
-    options: CheckboxOptionType[]
-    onChange: (e: RadioChangeEvent) => void
+import "./radioComponent.scss";
+
+interface RadioButtonProps {
+  label?: string;
 }
 
-const RadioComponent: FC<RadioComponentProps> = (props) => {
+type Props = RadioButtonProps & ComponentProps<typeof Radio.Group>;
 
-    const {
-        name,
-        value,
-        options,
-        onChange,
-    } = props
+const RadioButton = ({ label, ...props }: Props) => (
+  <Space className="radio-component">
+    {label && <span className="radio-component__label">{label}</span>}
+    <Radio.Group {...props} />
+  </Space>
+);
 
-    return (
-        <Field name={name}>
-            {({ field }: any) => <div className="radio-component">
-                <Radio.Group
-                    {...field}
-                    value={value}
-                    options={options}
-                    onChange={(e) => onChange(e.target.value)}
-                />
-            </div>}
-        </Field>
-    )
-}
+const RadioButtonWithFormik = ({ name, ...props }: Props) => (
+  <Field name={name} as={RadioButton} {...props} />
+);
 
-export default RadioComponent
+RadioButton.Formik = RadioButtonWithFormik;
+
+export default RadioButton;
