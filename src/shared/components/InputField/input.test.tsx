@@ -5,16 +5,24 @@ import { User } from "../../../models/user.model";
 import InputField from ".";
 import renderWithContext from "../../utils/renderWithContext";
 import * as Yup from "yup";
+import { INPUT_TYPE } from "../../../enums/inputType";
+import { DOM_ELEMENT_ROLE } from "../../../enums/domElementRole.enum";
+
+const validationSchema = Yup.object().shape({
+  email: Yup.string().email().required().label("Email"),
+});
 
 const getFormikWrappedField = () => (
   <Formik
     initialValues={new User()}
-    validationSchema={Yup.object().shape({
-      email: Yup.string().email().required().label("Email"),
-    })}
+    validationSchema={validationSchema}
     onSubmit={jest.fn()}
   >
-    <InputField name="email" type="email" placeholder="Enter Email" />
+    <InputField
+      name="email"
+      type={INPUT_TYPE.EMAIL}
+      placeholder="Enter Email"
+    />
   </Formik>
 );
 
@@ -33,7 +41,7 @@ describe("<InputField />", () => {
   it("Should have validation error when input is empty", async () => {
     // Arrange
     const { user } = renderWithContext(getFormikWrappedField());
-    const input = screen.getByPlaceholderText(/Enter Email/i);
+    const input = screen.getByRole(DOM_ELEMENT_ROLE.TEXT_BOX);
 
     // Act
     // Simulate Blur Event
