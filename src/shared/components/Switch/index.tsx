@@ -1,7 +1,7 @@
 import React from "react";
 import { Switch as AntSwitch, SwitchProps as AntSwitchProps } from "antd";
 import { ErrorMessage, Field, useField } from "formik";
-import "./switchComponent.scss";
+import "./switch.scss";
 import Error from "../Error";
 
 export interface SwitchProps extends AntSwitchProps {}
