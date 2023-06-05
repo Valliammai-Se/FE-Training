@@ -8,6 +8,8 @@ import * as Yup from "yup";
 import { INPUT_TYPE } from "../../../enums/inputType";
 import { DOM_ELEMENT_ROLE } from "../../../enums/domElementRole.enum";
 
+const { getByRole, getByText, getByPlaceholderText, queryByText } = screen;
+
 const validationSchema = Yup.object().shape({
   email: Yup.string().email().required().label("Email"),
 });
@@ -34,14 +36,14 @@ describe("<InputField />", () => {
       renderWithContext(getFormikWrappedField());
 
       // Assert
-      expect(screen.queryByText(errorMessage)).toBeNull();
+      expect(queryByText(errorMessage)).toBeNull();
     }
   );
 
   it("Should have validation error when input is empty", async () => {
     // Arrange
     const { user } = renderWithContext(getFormikWrappedField());
-    const input = screen.getByRole(DOM_ELEMENT_ROLE.TEXT_BOX);
+    const input = getByRole(DOM_ELEMENT_ROLE.TEXT_BOX);
 
     // Act
     // Simulate Blur Event
@@ -49,21 +51,19 @@ describe("<InputField />", () => {
     await user.click(document.body);
 
     // Assert
-    expect(screen.getByText(/Email is a required field/i)).toBeInTheDocument();
+    expect(getByText(/Email is a required field/i)).toBeInTheDocument();
   });
 
   it("Should have validation error when input value is invalid", async () => {
     // Arrange
     const { user } = renderWithContext(getFormikWrappedField());
-    const input = screen.getByPlaceholderText(/Enter Email/i);
+    const input = getByPlaceholderText(/Enter Email/i);
 
     // Act
     await user.type(input, "test");
     await user.click(document.body);
 
     // Assert
-    expect(
-      screen.getByText(/Email must be a valid email/i)
-    ).toBeInTheDocument();
+    expect(getByText(/Email must be a valid email/i)).toBeInTheDocument();
   });
 });
