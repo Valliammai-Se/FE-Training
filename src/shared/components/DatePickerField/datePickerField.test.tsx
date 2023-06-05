@@ -7,15 +7,17 @@ import * as Yup from "yup";
 import { Button } from "antd";
 import moment from "moment";
 
+const validationSchema = Yup.object().shape({
+  startDate: Yup.date().required().label("Start Date"),
+});
+
 const formikWrappedField = (
   props?: Omit<ComponentProps<typeof DatePicker.Formik>, "name">
 ) => (
   <Formik
     initialValues={{ startDate: "" }}
     onSubmit={jest.fn()}
-    validationSchema={Yup.object().shape({
-      startDate: Yup.date().required().label("Start Date"),
-    })}
+    validationSchema={validationSchema}
   >
     <Form>
       <DatePicker.Formik name="startDate" {...props} />
