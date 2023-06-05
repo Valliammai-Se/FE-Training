@@ -5,52 +5,21 @@ import InputField from "../../shared/components/InputField";
 import Tooltip from "../../shared/components/Tooltip";
 import Timeline from "../../shared/components/Timeline";
 import Tabs from "../../shared/components/Tabs";
+import { INPUT_TYPE } from "../../enums/inputType";
+import tabs from "./tabs";
 
 import Switch from "../../shared/components/Switch";
 import "./appComponents.scss";
 import { tooltipPosition } from "../../enums/tooltipPosition";
 import Drawer from "../../shared/components/Drawer";
+import timelines from "./timelines";
 
-
-interface AppComponentsProps { }
-
-const TimelineItems=[{
-  label:'First',
-  children: <p>Hello</p>,
-},
-{
-  label:'Second',
-  children: <p>Hello Second</p>,
-},
-{
-  label:'Third',
-  children: <p>Third</p>,
-},
-]
-
-const TabsItems=[{
-key:'One',
-label:'One',
-children:<p>This is First Item</p> 
-},
-{
-key:'Two',
-label:'Two',
-children:<p>This is Second Item</p> 
-},
-{
-key:'Third',
-label:'Third',
-children:<p>This is Third Item</p> 
-}
-]
-const AppComponents: FC<AppComponentsProps> = (props) => {
+const AppComponents: FC = () => {
 
 
 const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
 const OpenCloseDrawer=()=>setIsDrawerOpen(!isDrawerOpen);
-  const { } = props;
   return (
     <div className="app-components">
       <div>
@@ -68,15 +37,15 @@ const OpenCloseDrawer=()=>setIsDrawerOpen(!isDrawerOpen);
       </Space>
      
      <div>
-      <Timeline items={TimelineItems}/>
+      <Timeline items={timelines}/>
      </div>
      <div>
-      <Tabs items={TabsItems}/>
+      <Tabs items={tabs}/>
      </div>
 
       <Formik initialValues={{}} onSubmit={() => { }}>
         <Form>
-          <InputField type="text" name="input" placeholder="Enter some text" />
+          <InputField type={INPUT_TYPE.TEXT} name="input" placeholder="Enter some text" />
           <Switch />
           <div className="mt-5">
             <Button type="primary" className="mr-4">
