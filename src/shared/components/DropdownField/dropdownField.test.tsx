@@ -5,16 +5,19 @@ import { screen } from "@testing-library/react";
 import { Gender } from "../../../enums/genders.enum";
 import { Form, Formik } from "formik";
 
+const { getByText, getByRole, getByTitle } = screen;
+
+const genderOptions = [
+  { label: "Male", value: Gender.MALE },
+  { label: "Female", value: Gender.FEMALE },
+];
+
+const initialValues = { gender: "" };
+
 const formikWrappedField = () => (
-  <Formik initialValues={{ gender: "" }} onSubmit={jest.fn()}>
+  <Formik initialValues={initialValues} onSubmit={jest.fn()}>
     <Form>
-      <Dropdown.Formik
-        name="gender"
-        options={[
-          { label: "Male", value: Gender.MALE },
-          { label: "Female", value: Gender.FEMALE },
-        ]}
-      />
+      <Dropdown.Formik name="gender" options={genderOptions} />
     </Form>
   </Formik>
 );
@@ -25,7 +28,7 @@ describe("<Dropdown />", () => {
 
     renderWithContext(<Dropdown name="gender" title={title} />);
 
-    expect(screen.getByText(title)).toBeInTheDocument();
+    expect(getByText(title)).toBeInTheDocument();
   });
 
   it("Should not Render Title if not passed", () => {
@@ -38,24 +41,18 @@ describe("<Dropdown />", () => {
 
   it("Should Render Selected Option", async () => {
     const { user } = renderWithContext(
-      <Dropdown
-        name="gender"
-        options={[
-          { label: "Male", value: Gender.MALE },
-          { label: "Female", value: Gender.FEMALE },
-        ]}
-      />
+      <Dropdown name="gender" options={genderOptions} />
     );
 
-    const dropdown = screen.getByRole("combobox") as HTMLInputElement;
+    const dropdown = getByRole("combobox") as HTMLInputElement;
 
     // Open Dropdown Menu
     await user.click(dropdown);
 
     // Get Male Option
-    const maleOption = screen.getByTitle("Male") as HTMLOptionElement;
+    const maleOption = getByTitle("Male") as HTMLOptionElement;
 
-    const options = screen.getByRole("listbox");
+    const options = getByRole("listbox");
 
     // Click Male Option
     await user.click(maleOption);
@@ -69,21 +66,15 @@ describe("<Dropdown />", () => {
 
   it("Should Render no value if no option is selected", async () => {
     const { user } = renderWithContext(
-      <Dropdown
-        name="gender"
-        options={[
-          { label: "Male", value: Gender.MALE },
-          { label: "Female", value: Gender.FEMALE },
-        ]}
-      />
+      <Dropdown name="gender" options={genderOptions} />
     );
 
-    const dropdown = screen.getByRole("combobox") as HTMLInputElement;
+    const dropdown = getByRole("combobox") as HTMLInputElement;
 
     // Open Dropdown Menu
     await user.click(dropdown);
 
-    const options = screen.getByRole("listbox");
+    const options = getByRole("listbox");
 
     // Move from dropdown without selecting any option
     await user.tab();
@@ -100,18 +91,18 @@ describe("<Dropdown.Formik />", () => {
   it("Should Render Selected Option with Formik onChange", async () => {
     const { user } = renderWithContext(formikWrappedField());
 
-    const dropdown = screen.getByRole("combobox") as HTMLInputElement;
+    const dropdown = getByRole("combobox") as HTMLInputElement;
 
     // Open Dropdown Menu
     await user.click(dropdown);
 
     // Get Male Option
-    const femaleOption = screen.getByTitle("Female") as HTMLOptionElement;
+    const femaleOption = getByTitle("Female") as HTMLOptionElement;
 
     // Click Female Option
     await user.click(femaleOption);
 
-    const options = screen.getByRole("listbox");
+    const options = getByRole("listbox");
 
     expect(
       Array.from(options.children).filter(
@@ -123,7 +114,7 @@ describe("<Dropdown.Formik />", () => {
   it("Should Render no value If no option selected with Formik onChange", async () => {
     const { user } = renderWithContext(formikWrappedField());
 
-    const dropdown = screen.getByRole("combobox") as HTMLInputElement;
+    const dropdown = getByRole("combobox") as HTMLInputElement;
 
     // Open Dropdown Menu
     await user.click(dropdown);
@@ -131,7 +122,7 @@ describe("<Dropdown.Formik />", () => {
     // Move from Dropdown without selecting any option
     await user.tab();
 
-    const options = screen.getByRole("listbox");
+    const options = getByRole("listbox");
 
     expect(
       Array.from(options.children).filter(
