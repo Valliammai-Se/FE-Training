@@ -6,8 +6,7 @@ import {
 import "./datePickerField.scss";
 import { ErrorMessage, Field, useField } from "formik";
 import Error from "../Error";
-
-const DATE_FORMAT = "YYYY-MM-DD";
+import { DATE_FORMAT } from "./constants";
 
 interface DatePickerProps {
   name: string;
@@ -19,7 +18,7 @@ const DatePicker = ({
   ...props
 }: DatePickerProps & AntDatePickerProps) => {
   return (
-    <div className={`datepicker-field`}>
+    <div className="datepicker-field">
       {title && <div className="dropdown-field__title">{title}</div>}
       <AntDatePicker {...props} />
     </div>
