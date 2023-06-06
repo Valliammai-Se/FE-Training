@@ -125,7 +125,9 @@ describe("<LoginForm />", () => {
     // Arrange
     // Mock navigate to check whether it is called with correct argument
     const navigateMockFn = jest.fn();
-    jest.spyOn(router, "useNavigate").mockImplementation(() => navigateMockFn);
+    const spyInstance = jest
+      .spyOn(router, "useNavigate")
+      .mockImplementation(() => navigateMockFn);
     const { user } = renderWithContext(<LoginForm />);
 
     const emailField = getByPlaceholderText(/Enter Email/i);
@@ -142,5 +144,7 @@ describe("<LoginForm />", () => {
 
     // Assert
     expect(navigateMockFn).toHaveBeenCalledWith(AppRoutes.HOME);
+
+    spyInstance.mockRestore();
   });
 });
