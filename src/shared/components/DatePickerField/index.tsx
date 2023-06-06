@@ -6,7 +6,7 @@ import {
 import "./datePickerField.scss";
 import { ErrorMessage, Field, useField } from "formik";
 import Error from "../Error";
-import { DATE_FORMAT } from "./constants";
+import { DATE_FORMAT } from "../../constants/date";
 
 interface DatePickerProps {
   name: string;

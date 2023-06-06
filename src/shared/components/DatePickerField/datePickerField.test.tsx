@@ -7,9 +7,11 @@ import * as Yup from "yup";
 import { Button } from "antd";
 import moment from "moment";
 import { DOM_ELEMENT_ROLE } from "../../../enums/domElementRole.enum";
-import { DATE_FORMAT, ERROR_MESSAGE } from "./constants";
+import { DATE_FORMAT } from "../../constants/date";
 
 const { getByText, getByRole, queryByText } = screen;
+
+const START_DATE_REQUIRED = "Start Date is a required Field";
 
 const validationSchema = Yup.object().shape({
   startDate: Yup.date().required().label("Start Date"),
@@ -78,12 +80,10 @@ describe("<DatePicker.Formik />", () => {
 
     await user.click(submitButton);
 
-    expect(
-      getByText(new RegExp(ERROR_MESSAGE.START_DATE_REQUIRED, "i"))
-    ).toBeInTheDocument();
+    expect(getByText(new RegExp(START_DATE_REQUIRED, "i"))).toBeInTheDocument();
   });
 
-  it.each([[ERROR_MESSAGE.START_DATE_REQUIRED]])(
+  it.each([[START_DATE_REQUIRED]])(
     "Should not show any errors when Form Loads",
     (errorMessage) => {
       renderWithContext(formikWrappedField());
@@ -91,7 +91,7 @@ describe("<DatePicker.Formik />", () => {
     }
   );
 
-  it.each([[ERROR_MESSAGE.START_DATE_REQUIRED]])(
+  it.each([[START_DATE_REQUIRED]])(
     "Should not Show Error when validation pass",
     async (errorMessage) => {
       const { user } = renderWithContext(formikWrappedField());
