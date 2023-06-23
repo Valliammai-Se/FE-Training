@@ -56,7 +56,7 @@ const OpenCloseDrawer=()=>setIsDrawerOpen(!isDrawerOpen);
           </div>
         </Form>
       </Formik>
-      <DeleteModal>Click</DeleteModal>
+      {/* <DeleteModal>Click</DeleteModal> */}
     </div>
   );
 };
