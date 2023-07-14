@@ -1,25 +1,32 @@
-import { Collapse } from 'antd';
-import React from 'react'
+import { Collapse, } from 'antd';
+import React,{ReactNode} from 'react'
 
-type AccordionProps = {
-  accordionList: AccordionType[];
-}
+
 
 type AccordionType = {
   id: string;
-  title: string;
-  description: string;
+  title: ReactNode;
+  description: ReactNode;
+  showArrow:boolean;
 }
+
+
+type AccordionProps = {
+  accordionList: AccordionType[];
+  defaultActiveKey: string;
+  onChange?:(key: string | string[])=>void
+}
+
 
 const { Panel } = Collapse;
 
-const Accordion = ({accordionList}: AccordionProps) => {
+const Accordion = ({accordionList,defaultActiveKey='1',onChange}: AccordionProps) => {
   return (
-    <Collapse accordion>
+    <Collapse accordion defaultActiveKey={defaultActiveKey} onChange={onChange}>
     {accordionList.map((item) => 
       (
-      <Panel header={item.title} key={item.id}>
-          <p>{item.description}</p>
+      <Panel header={item.title} key={item.id} showArrow={item.showArrow}>
+          {item.description}
       </Panel>))}
     </Collapse>
   );

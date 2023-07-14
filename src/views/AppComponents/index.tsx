@@ -24,8 +24,13 @@ import BreadCrumb from "../../shared/components/BreadCrumb";
 import CustomAvatar from "../../shared/components/CustomAvatar";
 import InputField from "../../shared/components/InputField";
 import SearchField from "../../shared/components/SearchField";
+import { Link } from "react-router-dom";
 import "./appComponents.scss";
+<<<<<<< HEAD
 >>>>>>> nomenclature fixes
+=======
+import Accordion from "../../shared/components/Accordion";
+>>>>>>> made changes to accordion and breadcrumb
 
 const AppComponents: FC = () => {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
@@ -66,11 +71,52 @@ interface AppComponentsProps { }
 
 const AppComponents: FC<AppComponentsProps> = (props) => {
   const { } = props;
-  
+
   const [searchValue, setSearchValue] = useState('');
+  const breadCrumbParams = [{
+    path: '/auth/login',
+    breadcrumbName: 'home',
+  }, {
+    path: '/',
+    breadcrumbName: 'Profile',
+  },
+  {
+    path: '/',
+    breadcrumbName: 'Profile',
+  }
+]
+
+
+  const list = [{
+    id: '1',
+    title: 'home',
+    description:'This is the first accordion element',
+    showArrow:true,
+  }, {
+    id: '2',
+    title: 'profile',
+    description:'This is the first accordion element',
+    showArrow:false,
+  },
+  {
+    id: '3',
+    title: 'about',
+    description:'This is the first accordion element',
+    showArrow:true,
+  }
+]
+
+
+const activeKeyChanged=(key:string | string[])=>{
+  console.log('what was changed?',key)
+}
+
+
+
   return (
     <div className="app-components">
-      <BreadCrumb routes={[{title: 'Home'},{title:<>App Components</>}]}/>
+      <BreadCrumb params={breadCrumbParams} />
+      <Accordion defaultActiveKey="2" accordionList={list} onChange={activeKeyChanged}/>
       <h1 className="text-center text-decoration">App Components</h1>
       <Formik initialValues={{}} onSubmit={() => { }}>
 >>>>>>> nomenclature fixes
@@ -92,7 +138,7 @@ const AppComponents: FC<AppComponentsProps> = (props) => {
       <SearchField
         setSearchValue={setSearchValue}
         searchValue={searchValue}
-        onSearch={() => {}}
+        onSearch={() => { }}
       />
       <CustomAvatar name="named avatar" size="small" />
       <CustomAvatar name="testing asdames" size="large" />
