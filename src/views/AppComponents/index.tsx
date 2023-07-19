@@ -12,10 +12,53 @@ import './appComponents.scss';
 import { tooltipPosition } from '../../enums/tooltipPosition';
 import Drawer from '../../shared/components/Drawer';
 import timelines from './timelines';
+import FileUpload from '../../shared/components/FileUpload';
+import DeleteModal from '../../shared/components/DeleteModal';
+import Modal from '../../shared/components/Modal';
+import Loader from '../../shared/components/Loader';
+import Checkbox from '../../shared/components/Checkbox';
+import { CheckboxChangeEvent } from 'antd/lib/checkbox';
+import { CheckboxValueType } from 'antd/lib/checkbox/Group';
 
 const AppComponents: FC = () => {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
+  const [checked, setChecked] = useState(true);
+  const handleOpenModal = () => {
+    setIsModalOpen(true);
+  };
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+  };
+  const handleCheckboxChange = (e: CheckboxChangeEvent) => {
+    setChecked((prevState) => !prevState);
+    console.log(e.target.checked);
+  };
+  const options = [
+    { label: 'Apple', value: 'Apple' },
+    { label: 'Pear', value: 'Pear' },
+    { label: 'Orange', value: 'Orange' },
+  ];
+  const handleChange = (valuesChecked: CheckboxValueType[]) => {
+    console.log('checked = ', valuesChecked);
+  };
 
+  const modalFooter = [
+    <Button key='back' onClick={handleCloseModal}>
+      Return
+    </Button>,
+    <Button key='submit' type='primary' onClick={handleCloseModal}>
+      Submit
+    </Button>,
+    <Button
+      key='link'
+      href='https://google.com'
+      type='primary'
+      onClick={handleCloseModal}
+    >
+      Search on Google
+    </Button>,
+  ];
   const OpenCloseDrawer = () => setIsDrawerOpen(!isDrawerOpen);
   return (
     <div className='app-components'>
@@ -59,6 +102,48 @@ const AppComponents: FC = () => {
           </div>
         </Form>
       </Formik>
+      <div className='cflmd'>
+        <p>File upload</p>
+        <FileUpload handleChange={(value) => console.log(value)}>
+          <Button>Upload File</Button>
+        </FileUpload>
+        <div className='internal-element'>
+          <p>Drag N Drop File Upload</p>
+          <FileUpload
+            dragdrop
+            handleChange={(values) => {
+              console.log(values);
+            }}
+          ></FileUpload>
+        </div>
+        <div>
+          <p> Delete Modal</p>
+          <DeleteModal>
+            <Button>Open Delete Modal</Button>
+          </DeleteModal>
+        </div>
+        <div>
+          <p>Modal</p>
+          <Modal
+            closeModal={handleCloseModal}
+            visible={isModalOpen}
+            title='Sample Heading'
+            handleOk={handleCloseModal}
+            footer={modalFooter}
+          />
+          <Button onClick={handleOpenModal}>Open</Button>
+        </div>
+        <div className='internal-element'>
+          <p>Loader animation</p>
+          <Loader />
+        </div>
+        <div>
+          <Checkbox group options={options} onChangeMultiple={handleChange} />
+        </div>
+        <Checkbox checked={checked} onChange={handleCheckboxChange}>
+          Checkbox 1
+        </Checkbox>
+      </div>
     </div>
   );
 };
