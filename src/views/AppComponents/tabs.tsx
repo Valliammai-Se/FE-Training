@@ -2,19 +2,19 @@ import React from "react";
 
 const tabs = [
   {
-    key: "One",
-    label: "One",
-    children: <p>This is First Item</p>,
+    key: "tab_1",
+    label: "Tab 1",
+    children: <p>This is Tab 1</p>,
   },
   {
-    key: "Two",
-    label: "Two",
-    children: <p>This is Second Item</p>,
+    key: "tab_2",
+    label: "Tab 2",
+    children: <p>This is Tab 2</p>,
   },
   {
-    key: "Third",
-    label: "Third",
-    children: <p>This is Third Item</p>,
+    key: "tab_3",
+    label: "Tab 3",
+    children: <p>This is Tab 3</p>,
   },
 ];
 
