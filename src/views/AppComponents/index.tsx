@@ -24,16 +24,22 @@ const AppComponents: FC = () => {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
   const [checked, setChecked] = useState(true);
+  const [checkedList, setCheckedList] = useState<string[]>([])
   const handleOpenModal = () => {
     setIsModalOpen(true);
   };
   const handleCloseModal = () => {
     setIsModalOpen(false);
   };
-  const handleCheckboxChange = (e: CheckboxChangeEvent) => {
+  const handleCheckboxGroup = (e: CheckboxValueType[]) => {
+    setCheckedList(e as string[]);
+    console.log(e);
+  };
+
+  const handleCheckbox = (e: CheckboxChangeEvent) => {
     setChecked((prevState) => !prevState);
     console.log(e.target.checked);
-  };
+  }
   const options = [
     { label: 'Apple', value: 'Apple' },
     { label: 'Pear', value: 'Pear' },
@@ -138,10 +144,10 @@ const AppComponents: FC = () => {
           <Loader />
         </div>
         <div>
-          <Checkbox group options={options} onChangeMultiple={handleChange} />
+          <Checkbox group options={options} onChange={(undefined, event) => event && handleCheckboxGroup(event)} />
         </div>
-        <Checkbox checked={checked} onChange={handleCheckboxChange}>
-          Checkbox 1
+        <Checkbox checked={checked} onChange={(event) => event && handleCheckbox(event)} >
+          Checkbox 1 
         </Checkbox>
       </div>
     </div>
