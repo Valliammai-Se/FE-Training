@@ -4,12 +4,12 @@ import './Modal.scss';
 
 interface ModalProps {
   children?: React.ReactNode;
-  handleShow?: <T>(state: React.MouseEvent<T>) => void;
-  closeModal: <T>(state: React.MouseEvent<T>) => void;
-  handleOk?: <T>(state: React.MouseEvent<T>) => void;
-  state: boolean;
+  handleShow?: () => void;
+  closeModal: () => void;
+  handleOk?: () => void;
+  visible: boolean;
   width?: number;
-  modalTitle?: string;
+  title?: string;
   footer?: JSX.Element[];
   confirmLoading?: boolean;
 }
@@ -22,25 +22,28 @@ modal Title (optional)
 width (optional)
 footer (optional) - pass array of JSX.Element like buttons for the footer
 handleOk (optional) - pass an async function: to be used for executing async operationsw
+confirmLoading(optional) - Boolean value to set loading indicator for confirm button in a modal
 */
 const Modal: React.FC<ModalProps> = ({
   children,
   closeModal,
-  state,
-  modalTitle,
+  visible,
+  title,
   width,
   handleOk,
   footer,
+  confirmLoading,
 }: ModalProps) => {
   return (
     <div className='modal-container'>
       <CustomModal
         width={width ?? width}
         footer={footer ?? footer}
-        title={modalTitle ? modalTitle : ''}
-        visible={state}
+        title={title ? title : ''}
+        visible={visible}
         onOk={handleOk ? handleOk : closeModal}
         onCancel={closeModal}
+        confirmLoading={confirmLoading}
       >
         {children}
       </CustomModal>

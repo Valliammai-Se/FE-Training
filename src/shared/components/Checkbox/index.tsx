@@ -10,10 +10,9 @@ interface CheckboxProps {
   indeterminate?: boolean;
   defaultChecked?: boolean;
   group?: boolean;
-  onChangeMultiple?: (list: CheckboxValueType[]) => void;
-  onChangeSingle?: (e: CheckboxChangeEvent) => void;
+  onChange: (handler: CheckboxValueType[] | CheckboxChangeEvent) => void;
   options: Array<CheckboxOptionType | string | number>;
-  checked?: string[];
+  checked?: boolean;
 }
 
 /*
@@ -32,19 +31,20 @@ const Checkbox = ({
   disabled,
   indeterminate,
   defaultChecked,
-  onChangeMultiple,
-  onChangeSingle,
+  onChange,
+  checked,
 }: CheckboxProps) => {
   return (
     <div className='checkbox-container'>
       {group ? (
-        <CustomCheckbox.Group options={options} onChange={onChangeMultiple} />
+        <CustomCheckbox.Group options={options} onChange={onChange} />
       ) : (
         <CustomCheckbox
           indeterminate={indeterminate}
           defaultChecked={defaultChecked}
           disabled={disabled}
-          onChange={onChangeSingle}
+          checked={checked}
+          onChange={onChange}
         >
           {children}
         </CustomCheckbox>
