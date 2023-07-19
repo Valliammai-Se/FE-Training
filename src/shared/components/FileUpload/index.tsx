@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { ReactNode } from 'react';
 import type { UploadProps } from 'antd';
 import { Button, message, Upload } from 'antd';
 import './FileUpload.scss';
@@ -7,9 +7,9 @@ import { UploadFile } from 'antd/lib/upload/interface';
 interface FileUploadProps {
   children?: React.ReactNode;
   dragdrop?: boolean;
-  uploadIcon?: JSX.Element;
-  uploadText?: string;
-  uploadHint?: string;
+  uploadIcon?: ReactNode;
+  uploadText?: ReactNode;
+  uploadHint?: ReactNode;
   fileTypes?: string;
   actionURL?: string;
   multiple?: boolean;
