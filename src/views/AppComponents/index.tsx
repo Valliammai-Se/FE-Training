@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 import { Button, Space, Col, Row } from 'antd';
 import { Form, Formik } from 'formik';
 import React, { FC, useState } from 'react';
@@ -13,66 +12,18 @@ import './appComponents.scss';
 import { tooltipPosition } from '../../enums/tooltipPosition';
 import Drawer from '../../shared/components/Drawer';
 import timelines from './timelines';
-import BreadcrumbComponent from "../../shared/components/BreadcrumbComponent";
-import CustomAvatar from "../../shared/components/CustomAvatar";
-import SearchComponent from "../../shared/components/SearchComponent";
-=======
-import { Button, Col, Row } from "antd";
-import { Form, Formik } from "formik";
-import React, { FC, useState } from "react";
-import BreadCrumb from "../../shared/components/BreadCrumb";
-import CustomAvatar from "../../shared/components/CustomAvatar";
-import InputField from "../../shared/components/InputField";
-import SearchField from "../../shared/components/SearchField";
-import { Link } from "react-router-dom";
-import "./appComponents.scss";
-<<<<<<< HEAD
->>>>>>> nomenclature fixes
-=======
-import Accordion from "../../shared/components/Accordion";
->>>>>>> made changes to accordion and breadcrumb
+import BreadCrumb from '../../shared/components/BreadCrumb';
+import Accordion from '../../shared/components/Accordion';
+import SearchField from '../../shared/components/SearchField';
+import CustomAvatar from '../../shared/components/CustomAvatar';
+
 
 const AppComponents: FC = () => {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
-<<<<<<< HEAD
   const OpenCloseDrawer = () => setIsDrawerOpen(!isDrawerOpen);
   const [searchValue, setSearchValue] = useState('');
-  return (
-    <div className='app-components'>
-      <div>
-        <Drawer
-          closable={true}
-          onClose={OpenCloseDrawer}
-          open={isDrawerOpen}
-          placement='left'
-          title='Menu'
-        >
-          <p>This is the drawer body</p>
-        </Drawer>
-      </div>
-      <Space>
-        <Button onClick={OpenCloseDrawer}>Open Drawer</Button>
-        <Tooltip title='This is a tooltip' placement={tooltipPosition.BOTTOM}>
-          <Button>Hover over me</Button>
-        </Tooltip>
-      </Space>
-      <div>
-        <Timeline items={timelines} />
-      </div>
-      x
-      <div>
-        <Tabs items={tabs} />
-      </div>
-      <BreadcrumbComponent routes={[{title: 'Home'},{title:<>App Components</>}]}/>
-      <Formik initialValues={{}} onSubmit={() => {}}>
-=======
-interface AppComponentsProps { }
 
-const AppComponents: FC<AppComponentsProps> = (props) => {
-  const { } = props;
-
-  const [searchValue, setSearchValue] = useState('');
   const breadCrumbParams = [{
     path: '/auth/login',
     breadcrumbName: 'home',
@@ -111,15 +62,35 @@ const activeKeyChanged=(key:string | string[])=>{
   console.log('what was changed?',key)
 }
 
-
-
   return (
-    <div className="app-components">
+    <div className='app-components'>
+      <div>
+        <Drawer
+          closable={true}
+          onClose={OpenCloseDrawer}
+          open={isDrawerOpen}
+          placement='left'
+          title='Menu'
+        >
+          <p>This is the drawer body</p>
+        </Drawer>
+      </div>
+      <Space>
+        <Button onClick={OpenCloseDrawer}>Open Drawer</Button>
+        <Tooltip title='This is a tooltip' placement={tooltipPosition.BOTTOM}>
+          <Button>Hover over me</Button>
+        </Tooltip>
+      </Space>
+      <div>
+        <Timeline items={timelines} />
+      </div>
+      x
+      <div>
+        <Tabs items={tabs} />
+      </div>
       <BreadCrumb params={breadCrumbParams} />
       <Accordion defaultActiveKey="2" accordionList={list} onChange={activeKeyChanged}/>
-      <h1 className="text-center text-decoration">App Components</h1>
-      <Formik initialValues={{}} onSubmit={() => { }}>
->>>>>>> nomenclature fixes
+      <Formik initialValues={{}} onSubmit={() => {}}>
         <Form>
           <InputField
             type={INPUT_TYPE.TEXT}
@@ -143,7 +114,6 @@ const activeKeyChanged=(key:string | string[])=>{
       <CustomAvatar name="named avatar" size="small" />
       <CustomAvatar name="testing asdames" size="large" />
       <CustomAvatar name="" size="large" />
-      {/* <CustomAvatar name="testing names" /> */}
     </div>
   );
 };
