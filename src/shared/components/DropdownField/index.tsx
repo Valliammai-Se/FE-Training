@@ -10,6 +10,7 @@ interface DropdownFieldProps {
   title?: string;
   placeholder?: string;
   value?: any;
+  mode?: 'multiple' | 'tags';
   onChange?: (value: any, option: any) => void;
 }
 
@@ -21,6 +22,7 @@ function DropdownField(props: DropdownFieldProps) {
     placeholder,
     onChange,
     value,
+    mode
   } = props;
 
   return (
@@ -33,10 +35,11 @@ function DropdownField(props: DropdownFieldProps) {
             {title && <div className="dropdown-field__title">{title}</div>}
             <Select
               options={options}
-              placeholder={placeholder}
+              placeholder={placeholder ?? "Select"}
               onChange={onChange}
               allowClear
               value={value}
+              mode={mode}
             />
             <ErrorMessage name={name}>
               {(message: string) => <Error message={message} />}

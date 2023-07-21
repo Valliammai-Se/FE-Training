@@ -1,16 +1,16 @@
 import React, { FC } from 'react'
-import "./radioComponent.scss"
-import { Radio, CheckboxOptionType, RadioChangeEvent } from "antd";
+import "./radio.scss"
+import { Radio as AntRadio, CheckboxOptionType, RadioChangeEvent } from "antd";
 import { Field } from 'formik';
 
-interface RadioComponentProps {
+interface RadioProps {
     name: string
     value?: string | number
     options: CheckboxOptionType[]
-    onChange: (e: RadioChangeEvent) => void
+    onChange: (e: string| number) => void
 }
 
-const RadioComponent: FC<RadioComponentProps> = (props) => {
+const Radio: FC<RadioProps> = (props) => {
 
     const {
         name,
@@ -22,7 +22,7 @@ const RadioComponent: FC<RadioComponentProps> = (props) => {
     return (
         <Field name={name}>
             {({ field }: any) => <div className="radio-component">
-                <Radio.Group
+                <AntRadio.Group
                     {...field}
                     value={value}
                     options={options}
@@ -33,4 +33,4 @@ const RadioComponent: FC<RadioComponentProps> = (props) => {
     )
 }
 
-export default RadioComponent
+export default Radio;

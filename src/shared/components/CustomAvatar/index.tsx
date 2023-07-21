@@ -1,5 +1,6 @@
 import { Avatar } from 'antd';
 import React from 'react'
+import { UserOutlined } from "@ant-design/icons"
 
 const CustomAvatar = ({ name, size }: { name: string | undefined, size?: "small" | "large" }) => {
   const getNameInitials = (name:string) => (
@@ -22,7 +23,7 @@ const CustomAvatar = ({ name, size }: { name: string | undefined, size?: "small"
   } 
   return (
     <Avatar size={size} className={name ? getColor(name): "avatar-bg-color--1" }>
-      {(name) ? getNameInitials(name) : "NA"}
+      {(name) ? getNameInitials(name) : <UserOutlined />}
     </Avatar>
   )
 }

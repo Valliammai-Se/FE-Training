@@ -1,4 +1,4 @@
-import { Button, Space, Col, Row } from 'antd';
+import { Space, Col, Row } from 'antd';
 import { Form, Formik } from 'formik';
 import React, { FC, useState } from 'react';
 import InputField from '../../shared/components/InputField';
@@ -22,15 +22,20 @@ import Loader from '../../shared/components/Loader';
 import Checkbox from '../../shared/components/Checkbox';
 import { CheckboxChangeEvent } from 'antd/lib/checkbox';
 import { CheckboxValueType } from 'antd/lib/checkbox/Group';
-import { InboxOutlined,ClockCircleOutlined } from '@ant-design/icons';
+import { InboxOutlined, ClockCircleOutlined } from '@ant-design/icons';
 import Table from '../../shared/components/Table';
 import Stepper from '../../shared/components/Stepper';
 import Skeleton from '../../shared/components/Skeleton';
+import Radio from '../../shared/components/Radio';
+import Button from '../../shared/components/Button';
+import DropdownField from '../../shared/components/DropdownField';
 const AppComponents: FC = () => {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
   const [checked, setChecked] = useState(true);
   const [checkedList, setCheckedList] = useState<string[]>([])
+  const [radio, setRadio] = useState<string | number>();
+
   const handleOpenModal = () => {
     setIsModalOpen(true);
   };
@@ -54,10 +59,10 @@ const AppComponents: FC = () => {
 
 
   const modalFooter = [
-    <Button key='back' onClick={handleCloseModal}>
+    <Button key='back' clickHandler={handleCloseModal}>
       Cancel
     </Button>,
-    <Button key='submit' type='primary' onClick={handleCloseModal}>
+    <Button key='submit' type='primary' clickHandler={handleCloseModal}>
       Submit
     </Button>
   ];
@@ -132,7 +137,7 @@ const AppComponents: FC = () => {
       children: <p>Creating components</p>,
     },
   ];
-  
+
 
 
   const activeKeyChanged = (key: string | string[]) => {
@@ -141,8 +146,8 @@ const AppComponents: FC = () => {
 
   return (
     <Row className='app-components' align="top" gutter={[24, 24]}>
-      <Col span={24}> 
-      <h1>App components</h1>
+      <Col span={24}>
+        <h1>App components</h1>
       </Col>
       <Col span={8}>
         <p className='app-components__title'>Drawer: </p>
@@ -155,7 +160,7 @@ const AppComponents: FC = () => {
         >
           <p>This is the drawer</p>
         </Drawer>
-        <Button onClick={OpenCloseDrawer}>Open</Button>
+        <Button clickHandler={OpenCloseDrawer}>Open</Button>
       </Col>
       <Col span={8}>
         <p className='app-components__title'>Tooltip: </p>
@@ -173,10 +178,20 @@ const AppComponents: FC = () => {
       </Col>
       <Col span={8}>
         <p className='mt-5 app-components__title'>Button: </p>
-        <Button type='primary' className='mr-4'>
-          Primary Button
-        </Button>
-        <Button>Default Button</Button>
+        <Row>
+          <Col span={8}>
+            <Button type='primary' className='mr-4'>
+              Primary Button
+            </Button></Col>
+          <Col span={8}>
+            <Button type="default">Default Button</Button>
+          </Col>
+          <Col span={8}>
+            <Button loading type="primary">Loading Button</Button>
+          </Col>
+        </Row>
+
+
       </Col>
       <Col span={8}>
         <p className='mt-5 app-components__title'>Search: </p>
@@ -198,6 +213,41 @@ const AppComponents: FC = () => {
           </Form>
         </Formik>
       </Col>
+      <Col span={8}>
+        <p className='mt-5 app-components__title'>Select: </p>
+        <Formik initialValues={{}} onSubmit={() => { }}>
+          <Form>
+            <DropdownField name="select" options={[
+              { value: 'jack', label: 'Jack' },
+              { value: 'lucy', label: 'Lucy' },
+            ]}
+              onChange={(value) => {
+                console.log(value)
+              }}
+              placeholder={"Select"}
+            />
+          </Form>
+        </Formik>
+      </Col>
+
+      <Col span={8}>
+        <p className='mt-5 app-components__title'>Select (Multiple): </p>
+        <Formik initialValues={{}} onSubmit={() => { }}>
+          <Form>
+            <DropdownField name="select" options={[
+              { value: 'jack', label: 'Jack' },
+              { value: 'lucy', label: 'Lucy' },
+            ]}
+            mode={"multiple"}
+              onChange={(value) => {
+                console.log(value)
+              }}
+              placeholder={"Select"}
+            />
+          </Form>
+        </Formik>
+      </Col>
+
 
       <Col span={8}>
         <p className='mt-5 app-components__title'>Avatar: </p>
@@ -247,7 +297,7 @@ const AppComponents: FC = () => {
           handleOk={handleCloseModal}
           footer={modalFooter}
         >This is the Modal body</Modal>
-        <Button onClick={handleOpenModal}>Open</Button>
+        <Button clickHandler={handleOpenModal}>Open</Button>
       </Col>
 
       <Col span={8}>
@@ -260,6 +310,43 @@ const AppComponents: FC = () => {
       <Col span={8}>
         <p className='mt-5 app-components__title'>Loader:</p>
         <Loader tip='Loading..' />
+      </Col>
+
+      <Col span={8}>
+        <p className='mt-5 app-components__title'>Checkbox:</p>
+        <Checkbox checked={checked} onChange={(event) => event && handleCheckbox(event)} >
+          Checkbox
+        </Checkbox>
+      </Col>
+
+
+      <Col span={8}>
+        <p className='mt-5 app-components__title'>Checkbox Group:</p>
+        <Checkbox group options={options} onChange={(undefined, event) => event && handleCheckboxGroup(event)} />
+      </Col>
+
+      <Col span={8}>
+        <p className='mt-5 app-components__title'>Radio:</p>
+        <Formik initialValues={{}} onSubmit={() => { }}>
+          <Form>
+            <Radio
+              options={[
+                { label: "Apple", value: "apple" },
+                { label: "Orange", value: "orange" },
+                { label: "Banana", value: "banana" }
+              ]}
+              value={radio}
+              name="radio"
+              onChange={(value) => {
+                setRadio(value)
+                console.log(value)
+              }}
+            /></Form></Formik>
+      </Col>
+
+      <Col span={8}>
+        <p className='mt-5 app-components__title'>Skeleton:</p>
+        <Skeleton />
       </Col>
 
       <Col span={11}>
@@ -282,23 +369,7 @@ const AppComponents: FC = () => {
         <Timeline items={timelines} />
       </Col>
 
-      <Col span={8}>
-        <p className='mt-5 app-components__title'>Checkbox:</p>
-        <Checkbox checked={checked} onChange={(event) => event && handleCheckbox(event)} >
-          Checkbox
-        </Checkbox>
-      </Col>
 
-
-      <Col span={8}>
-        <p className='mt-5 app-components__title'>Checkbox Group</p>
-        <Checkbox group options={options} onChange={(undefined, event) => event && handleCheckboxGroup(event)} />
-      </Col>
-
-      <Col span={8}>
-        <p className='mt-5 app-components__title'>Skeleton</p>
-        <Skeleton />
-      </Col>
       <Col span={24}>
         <p className='mt-5 app-components__title'>Steps</p>
         <Stepper
@@ -318,8 +389,8 @@ const AppComponents: FC = () => {
           ]}
         />
       </Col>
-      <Col  span={24}>
-      <p className='mt-5 app-components__title'>Table:</p>
+      <Col span={24}>
+        <p className='mt-5 app-components__title'>Table:</p>
         <Table
           columns={[
             {
@@ -350,7 +421,7 @@ const AppComponents: FC = () => {
             age: 42,
             address: '1 Up Town',
           }]}
-          />
+        />
       </Col>
 
 
