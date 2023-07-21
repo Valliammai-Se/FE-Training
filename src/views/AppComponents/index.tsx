@@ -24,6 +24,7 @@ import { CheckboxChangeEvent } from 'antd/lib/checkbox';
 import { CheckboxValueType } from 'antd/lib/checkbox/Group';
 import { InboxOutlined,ClockCircleOutlined } from '@ant-design/icons';
 import Table from '../../shared/components/Table';
+import Stepper from '../../shared/components/Stepper';
 const AppComponents: FC = () => {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
@@ -291,6 +292,26 @@ const AppComponents: FC = () => {
       <Col span={8}>
         <p className='mt-5 app-components__title'>Checkbox Group</p>
         <Checkbox group options={options} onChange={(undefined, event) => event && handleCheckboxGroup(event)} />
+      </Col>
+
+      <Col span={8}>
+        <p className='mt-5 app-components__title'>Steps</p>
+        <Stepper
+          items={[
+            {
+              title: 'Waiting',
+              component: <>Waiting Step Component</>
+            },
+            {
+              title: 'In Progress',
+              component: <>In Progress Step Component</>
+            },
+            {
+              title: 'Finished',
+              component: <>Finished Step Component</>
+            },
+          ]}
+        />
       </Col>
       <Col  span={24}>
       <p className='mt-5 app-components__title'>Table:</p>
