@@ -25,6 +25,7 @@ import { CheckboxValueType } from 'antd/lib/checkbox/Group';
 import { InboxOutlined,ClockCircleOutlined } from '@ant-design/icons';
 import Table from '../../shared/components/Table';
 import Stepper from '../../shared/components/Stepper';
+import Skeleton from '../../shared/components/Skeleton';
 const AppComponents: FC = () => {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
@@ -295,6 +296,10 @@ const AppComponents: FC = () => {
       </Col>
 
       <Col span={8}>
+        <p className='mt-5 app-components__title'>Skeleton</p>
+        <Skeleton />
+      </Col>
+      <Col span={24}>
         <p className='mt-5 app-components__title'>Steps</p>
         <Stepper
           items={[
