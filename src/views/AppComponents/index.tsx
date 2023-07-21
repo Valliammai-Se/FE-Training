@@ -23,6 +23,7 @@ import Checkbox from '../../shared/components/Checkbox';
 import { CheckboxChangeEvent } from 'antd/lib/checkbox';
 import { CheckboxValueType } from 'antd/lib/checkbox/Group';
 import { InboxOutlined,ClockCircleOutlined } from '@ant-design/icons';
+import Table from '../../shared/components/Table';
 const AppComponents: FC = () => {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
@@ -291,7 +292,40 @@ const AppComponents: FC = () => {
         <p className='mt-5 app-components__title'>Checkbox Group</p>
         <Checkbox group options={options} onChange={(undefined, event) => event && handleCheckboxGroup(event)} />
       </Col>
-
+      <Col  span={24}>
+      <p className='mt-5 app-components__title'>Table:</p>
+        <Table
+          columns={[
+            {
+              title: "Name",
+              dataIndex: "name",
+              key: "name",
+            },
+            {
+              title: "Age",
+              dataIndex: "age",
+              key: "age",
+            },
+            {
+              title: "Address",
+              dataIndex: "address",
+              key: "address",
+            },
+          ]}
+          dataSource={[{
+            key: '1',
+            name: 'Mike',
+            age: 32,
+            address: '10 Downing Street',
+          },
+          {
+            key: '2',
+            name: 'John',
+            age: 42,
+            address: '1 Up Town',
+          }]}
+          />
+      </Col>
 
 
     </Row>
