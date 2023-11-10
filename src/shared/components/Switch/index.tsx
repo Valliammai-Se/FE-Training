@@ -1,7 +1,7 @@
 import React from "react";
 import { Switch as AntSwitch, SwitchProps as AntSwitchProps } from "antd";
 import { ErrorMessage, Field, useField } from "formik";
-import "./switch.scss";
+import styles from "./switch.module.scss";
 import Error from "../Error";
 
 export interface SwitchProps extends AntSwitchProps {}
@@ -11,7 +11,7 @@ export interface SwitchFormikProps extends SwitchProps {
 }
 
 const Switch = (props: SwitchProps) => (
-  <div className="switch-component">
+  <div className={styles["switch-component"]}>
     <AntSwitch {...props} />
   </div>
 );

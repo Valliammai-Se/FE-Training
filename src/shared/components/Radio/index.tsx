@@ -1,5 +1,5 @@
 import React, { FC } from 'react'
-import "./radio.scss"
+import styles from "./radio.module.scss"
 import { Radio as AntRadio, CheckboxOptionType, RadioChangeEvent } from "antd";
 import { Field } from 'formik';
 
@@ -21,7 +21,7 @@ const Radio: FC<RadioProps> = (props) => {
 
     return (
         <Field name={name}>
-            {({ field }: any) => <div className="radio-component">
+            {({ field }: any) => <div className={styles["radio-component"]}>
                 <AntRadio.Group
                     {...field}
                     value={value}

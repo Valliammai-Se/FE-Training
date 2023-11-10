@@ -3,7 +3,7 @@ import { Table as AntTable, PaginationProps, TableProps } from "antd";
 import { useSearchParams } from "react-router-dom";
 import { parseNumber } from "../../utils/parser";
 
-import "./table.scss";
+import styles from "./table.module.scss";
 
 const Table = <T extends object>({ pagination, ...props }: TableProps<T>) => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -19,7 +19,7 @@ const Table = <T extends object>({ pagination, ...props }: TableProps<T>) => {
     });
 
   return (
-    <div className="table">
+    <div className={styles.table}>
       <AntTable
         pagination={
           pagination !== false && {

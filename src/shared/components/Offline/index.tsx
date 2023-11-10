@@ -1,6 +1,6 @@
 import React from "react";
 
-import "./offline.scss";
+import styles from "./offline.module.scss";
 
 interface OfflineProps {
   isOffline: boolean;
@@ -8,8 +8,8 @@ interface OfflineProps {
 
 const Offline = ({ isOffline }: OfflineProps) => {
   return isOffline ? (
-    <div className="offline">
-      <span className="offline__text">No Internet Connection</span>
+    <div className={styles.offline}>
+      <span className={styles.offline__text}>No Internet Connection</span>
     </div>
   ) : (
     <></>

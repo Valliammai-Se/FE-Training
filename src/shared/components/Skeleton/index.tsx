@@ -4,7 +4,7 @@ import {
   SkeletonProps as AntSkeletonProps,
 } from "antd";
 
-import "./skeleton.scss";
+import styles from "./skeleton.module.scss";
 
 const Skeleton: FC<AntSkeletonProps> = ({ ...props }) => {
   return (

@@ -3,7 +3,7 @@ import {
   DatePicker as AntDatePicker,
   DatePickerProps as AntDatePickerProps,
 } from "antd";
-import "./datePickerField.scss";
+import styles from "./datePickerField.module.scss";
 import { ErrorMessage, Field, useField } from "formik";
 import Error from "../Error";
 import { DATE_FORMAT } from "../../constants/date";
@@ -18,8 +18,8 @@ const DatePicker = ({
   ...props
 }: DatePickerProps & AntDatePickerProps) => {
   return (
-    <div className="datepicker-field">
-      {title && <div className="dropdown-field__title">{title}</div>}
+    <div className={styles["datepicker-field"]}>
+      {title && <div className={styles["dropdown-field__title"]}>{title}</div>}
       <AntDatePicker {...props} />
     </div>
   );

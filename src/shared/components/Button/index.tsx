@@ -1,7 +1,7 @@
 import { Button as AntButton } from 'antd';
 import { ButtonType } from 'antd/lib/button';
 import React, { FC, ReactNode } from 'react'
-import "./button.scss"
+import styles from "./button.module.scss"
 
 interface ButtonProps {
     clickHandler?: () => void;
@@ -22,7 +22,7 @@ const Button: FC<ButtonProps> = (props) => {
     const { clickHandler, children, htmlType = "button", className, icon, disabled, size, loading,name,target,href, type} = props;
 
     return (
-        <div className={`button ${className}`}>
+        <div className={`button ${styles[`${className}`]}`}>
             <AntButton
                 loading={!!loading}
                 disabled={disabled}

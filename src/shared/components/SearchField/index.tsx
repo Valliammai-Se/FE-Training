@@ -1,5 +1,5 @@
 import React, { FC } from 'react'
-import "./searchComponent.scss"
+import styles from "./searchComponent.module.scss"
 import Search from "antd/lib/input/Search";
 
 interface SearchComponentProps {
@@ -12,7 +12,7 @@ const SearchField: FC<SearchComponentProps> = (props) => {
     const { onSearch, searchValue,setSearchValue } = props;
 
     return (
-        <div className="search-component">
+        <div className={styles["search-component"]}>
             <Search placeholder="Search..."
                     value={searchValue}
                     allowClear

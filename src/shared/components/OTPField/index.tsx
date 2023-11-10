@@ -1,7 +1,7 @@
 import React, { FC } from "react";
 import OtpInput from "react-otp-input";
 import { Field } from "formik";
-import "./otpField.scss"
+import styles from "./otpField.module.scss"
 
 interface OTPFieldProps {
 	name?: string
@@ -20,9 +20,9 @@ const OTPField: FC<OTPFieldProps> = (props) => {
 
 	return (
 		<Field name={name}>
-			{() => <div className="otp__container">
+			{() => <div className={styles["otp__container"]}>
 				<OtpInput
-					className="otp-field"
+					className={styles["otp-field"]}
 					value={value}
 					onChange={onChange}
 					numInputs={numInputs}

@@ -1,6 +1,6 @@
 import React from "react";
 import { Select } from "antd";
-import "./dropdownField.scss";
+import styles from "./dropdownField.module.scss";
 import { Field, ErrorMessage } from "formik";
 import Error from "../Error";
 
@@ -30,9 +30,9 @@ function DropdownField(props: DropdownFieldProps) {
       {() => {
         return (
           <div
-            className={`dropdown-field`}
+            className={styles[`dropdown-field`]}
           >
-            {title && <div className="dropdown-field__title">{title}</div>}
+            {title && <div className={styles["dropdown-field__title"]}>{title}</div>}
             <Select
               options={options}
               placeholder={placeholder ?? "Select"}

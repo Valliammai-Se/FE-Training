@@ -2,7 +2,7 @@ import React from 'react';
 import { Checkbox as CustomCheckbox } from 'antd';
 import type { CheckboxChangeEvent } from 'antd/es/checkbox';
 import { CheckboxValueType, CheckboxOptionType } from 'antd/lib/checkbox/Group';
-import './Checkbox.scss';
+import styles from './Checkbox.module.scss';
 
 interface CheckboxProps {
   children?: React.ReactNode;
@@ -35,7 +35,7 @@ const Checkbox = ({
   checked,
 }: CheckboxProps) => {
   return (
-    <div className='checkbox-container'>
+    <div className={styles['checkbox-container']} >
       {group ? (
         <CustomCheckbox.Group options={options} onChange={(event) => onChange(undefined, event)} />
       ) : (
