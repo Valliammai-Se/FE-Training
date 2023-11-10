@@ -1,7 +1,7 @@
 import React, { FC, useState } from "react";
 import { StepProps, Steps, StepsProps } from "antd";
 
-import "./stepper.scss";
+import styles from "./stepper.module.scss";
 
 export interface StepItem extends StepProps {
   component?: React.ReactElement;
@@ -16,19 +16,19 @@ const Stepper: FC<StepperProps> = ({ items, destroyOnChange, ...props }) => {
   const [current, setCurrent] = useState(0);
 
   return (
-    <div className="stepper">
-      <div className="stepper__header">
+    <div className={styles["stepper"]}>
+      <div className={styles["stepper__header"]}>
         <Steps current={current} onChange={setCurrent} {...props}>
           {items.map(({ component, ...props }) => (
             <Steps.Step {...props} />
           ))}
         </Steps>
       </div>
-      <div className="stepper__content">
+      <div className={styles["stepper__content"]}>
         {destroyOnChange
           ? items[current]?.component
           : items?.map(({ component = <></> }, index) => (
-              <div className={index !== current ? "d-none" : ""}>
+              <div className={index !== current ? styles["d-none"] : ""}>
                 {component}
               </div>
             ))}

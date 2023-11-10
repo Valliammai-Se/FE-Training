@@ -1,6 +1,6 @@
 import React from 'react';
 import { Modal as CustomModal } from 'antd';
-import './Modal.scss';
+import styles from './Modal.module.scss';
 
 interface ModalProps {
   children?: React.ReactNode;
@@ -35,7 +35,7 @@ const Modal: React.FC<ModalProps> = ({
   confirmLoading,
 }: ModalProps) => {
   return (
-    <div className='modal-container'>
+    <div className={styles['modal-container']}>
       <CustomModal
         width={width ?? width}
         footer={footer ?? footer}

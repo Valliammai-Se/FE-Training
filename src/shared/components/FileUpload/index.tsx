@@ -1,7 +1,7 @@
 import React, { ReactNode } from 'react';
 import type { UploadProps } from 'antd';
 import { Button, message, Upload } from 'antd';
-import './FileUpload.scss';
+import styles from './FileUpload.module.scss';
 import { UploadFile } from 'antd/lib/upload/interface';
 
 interface FileUploadProps {
@@ -72,15 +72,15 @@ const FileUpload = ({
     },
   };
   return (
-    <div className='file-upload-container'>
+    <div className={styles['file-upload-container']}>
       {dragdrop ? (
         <Dragger {...propsDragDrop}>
-          <p className='ant-upload-drag-icon'>{uploadIcon}</p>
-          <p className='ant-upload-text'>{uploadText}</p>
-          <p className='ant-upload-hint'>{uploadHint}</p>
+          <p className={styles['ant-upload-drag-icon']}>{uploadIcon}</p>
+          <p className={styles['ant-upload-text']}>{uploadText}</p>
+          <p className={styles['ant-upload-hint']}>{uploadHint}</p>
         </Dragger>
       ) : (
-        <Upload {...propsGeneric} className='file-upload'>
+        <Upload {...propsGeneric} className={styles['file-upload']}>
           {children}
         </Upload>
       )}
