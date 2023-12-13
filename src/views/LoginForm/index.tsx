@@ -7,7 +7,7 @@ import loginValidation from "./loginForm.validation";
 import useRedirect from "../../shared/hooks/useRedirect";
 import { INPUT_TYPE } from "../../enums/inputType";
 
-import "./loginForm.scss";
+import styles from "./loginForm.module.scss";
 
 const LoginForm = () => {
   const { navigateToHome } = useRedirect();
@@ -15,7 +15,7 @@ const LoginForm = () => {
   const handleSubmit: FormikConfig<User>["onSubmit"] = () => navigateToHome();
 
   return (
-    <div className="login-form">
+    <div className={styles["login-form"]} >
       <h1>Welcome</h1>
       <div>
         <Formik

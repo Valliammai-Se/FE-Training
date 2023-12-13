@@ -1,6 +1,6 @@
 import React from "react";
 import { Menu } from 'antd';
-import "./navbar.scss";
+import styles from "./navbar.module.scss";
 import Notification from "../Notification";
 import { NotificationTypes } from "../../../enums/notificationTypes";
 
@@ -12,7 +12,7 @@ const Navbar = (props: any) => {
 
   return (
     <Menu onClick={handleClick} mode="horizontal">
-      <Menu.Item className="navbar-item" key="alipay">
+      <Menu.Item className={styles["navbar-item"]} key="alipay">
         Logouts
         </Menu.Item>
     </Menu>
