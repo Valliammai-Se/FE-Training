@@ -1,12 +1,12 @@
 import React from "react";
 import {
   DatePicker as AntDatePicker,
-  DatePickerProps as AntDatePickerProps,
+  DatePickerProps as AntDatePickerProps
 } from "antd";
 import styles from "./datePickerField.module.scss";
 import { ErrorMessage, Field, useField } from "formik";
 import Error from "../Error";
-import { DATE_FORMAT } from "../../constants/date";
+import { DATE_FORMAT } from "../../../constants";
 
 interface DatePickerProps {
   name: string;

@@ -1,11 +1,8 @@
-import React from 'react';
+import React from "react";
+import { RESTRICTED_ACCESS_TEXT } from "../../../constants";
 
 function RestrictAccess() {
-    return (
-        <div>
-            You are not authorised to view this route !!
-        </div>
-    );
+  return <div>{RESTRICTED_ACCESS_TEXT}</div>;
 }
 
 export default RestrictAccess;

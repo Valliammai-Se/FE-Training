@@ -1,13 +1,14 @@
-import React from 'react';
-import { ExclamationCircleFilled } from '@ant-design/icons';
-import { Modal } from 'antd';
+import React from "react";
+import { ExclamationCircleFilled } from "@ant-design/icons";
+import { Modal } from "antd";
+import { DELETE_MODAL, getDeleteModalTitle } from "../../../constants";
 
 interface DeleteModalProps {
   children: React.ReactNode;
   resource: string;
   onOk?: () => void;
   onCancel?: () => void;
-  description?: string
+  description?: string;
 }
 const DeleteModal: React.FC<DeleteModalProps> = ({
   children,
@@ -19,14 +20,14 @@ const DeleteModal: React.FC<DeleteModalProps> = ({
   const { confirm } = Modal;
   const showDeleteConfirm = () => {
     confirm({
-      title: `Are you sure delete this ${resource}?`,
+      title: getDeleteModalTitle(resource),
       icon: <ExclamationCircleFilled />,
       content: description,
-      okText: 'Yes',
-      okType: 'danger',
-      cancelText: 'No',
+      okText: DELETE_MODAL.okText,
+      okType: DELETE_MODAL.okType,
+      cancelText: DELETE_MODAL.cancelText,
       onOk,
-      onCancel,
+      onCancel
     });
   };
 

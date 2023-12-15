@@ -3,6 +3,7 @@ import { Select } from "antd";
 import styles from "./dropdownField.module.scss";
 import { Field, ErrorMessage } from "formik";
 import Error from "../Error";
+import { SELECT_PLACEHOLDER } from "../../../constants";
 
 interface DropdownFieldProps {
   name: string;
@@ -10,32 +11,24 @@ interface DropdownFieldProps {
   title?: string;
   placeholder?: string;
   value?: any;
-  mode?: 'multiple' | 'tags';
+  mode?: "multiple" | "tags";
   onChange?: (value: any, option: any) => void;
 }
 
 function DropdownField(props: DropdownFieldProps) {
-  const {
-    name,
-    title,
-    options,
-    placeholder,
-    onChange,
-    value,
-    mode
-  } = props;
+  const { name, title, options, placeholder, onChange, value, mode } = props;
 
   return (
     <Field name={name}>
       {() => {
         return (
-          <div
-            className={styles[`dropdown-field`]}
-          >
-            {title && <div className={styles["dropdown-field__title"]}>{title}</div>}
+          <div className={styles[`dropdown-field`]}>
+            {title && (
+              <div className={styles["dropdown-field__title"]}>{title}</div>
+            )}
             <Select
               options={options}
-              placeholder={placeholder ?? "Select"}
+              placeholder={placeholder ?? SELECT_PLACEHOLDER}
               onChange={onChange}
               allowClear
               value={value}

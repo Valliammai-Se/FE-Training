@@ -1,28 +1,33 @@
-import React, { FC } from 'react'
-import styles from "./searchComponent.module.scss"
+import React, { ChangeEvent, FC } from "react";
+import styles from "./searchComponent.module.scss";
 import Search from "antd/lib/input/Search";
+import { SEARCH_PLACEHOLDER } from "../../../constants";
 
 interface SearchComponentProps {
-    onSearch: Function;
-    searchValue: string;
-    setSearchValue: Function;
+  onSearch: Function;
+  searchValue: string;
+  setSearchValue: Function;
 }
 
 const SearchField: FC<SearchComponentProps> = (props) => {
-    const { onSearch, searchValue,setSearchValue } = props;
+  const { onSearch, searchValue, setSearchValue } = props;
 
-    return (
-        <div className={styles["search-component"]}>
-            <Search placeholder="Search..."
-                    value={searchValue}
-                    allowClear
-                    onChange={(e) => {
-                        setSearchValue(e.target.value)
-                    }}
-                    onSearch={(searchText)=>onSearch(searchText)}
-            />
-        </div>
-    )
-}
+  const onChange = (event: ChangeEvent<HTMLInputElement>) =>
+    setSearchValue(event.target.value);
+
+  const handleSearch = (searchText: string) => onSearch(searchText);
+
+  return (
+    <div className={styles["search-component"]}>
+      <Search
+        placeholder={SEARCH_PLACEHOLDER}
+        value={searchValue}
+        allowClear
+        onChange={onChange}
+        onSearch={handleSearch}
+      />
+    </div>
+  );
+};
 
 export default SearchField;

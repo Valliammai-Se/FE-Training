@@ -7,14 +7,14 @@ import * as Yup from "yup";
 import { Button } from "antd";
 import moment from "moment";
 import { DOM_ELEMENT_ROLE } from "../../../enums/domElementRole.enum";
-import { DATE_FORMAT } from "../../constants/date";
+import { DATE_FORMAT } from "../../../constants";
 
 const { getByText, getByRole, queryByText } = screen;
 
 const START_DATE_REQUIRED = "Start Date is a required Field";
 
 const validationSchema = Yup.object().shape({
-  startDate: Yup.date().required().label("Start Date"),
+  startDate: Yup.date().required().label("Start Date")
 });
 
 const formikWrappedField = (
