@@ -5,18 +5,20 @@ import InputField from "../../shared/components/InputField";
 import { Button } from "antd";
 import loginValidation from "./loginForm.validation";
 import useRedirect from "../../shared/hooks/useRedirect";
-import { INPUT_TYPE } from "../../enums/inputType";
 
 import styles from "./loginForm.module.scss";
+import { AuthConstants } from "../../constants/auth";
 
 const LoginForm = () => {
   const { navigateToHome } = useRedirect();
 
+  const { TITLE, INPUT_FIELDS, BUTTON } = AuthConstants.LOGIN_FORM;
+
   const handleSubmit: FormikConfig<User>["onSubmit"] = () => navigateToHome();
 
   return (
-    <div className={styles["login-form"]} >
-      <h1>Welcome</h1>
+    <div className={styles["login-form"]}>
+      <h1>{TITLE}</h1>
       <div>
         <Formik
           initialValues={new User()}
@@ -24,21 +26,10 @@ const LoginForm = () => {
           onSubmit={handleSubmit}
         >
           <Form>
-            <InputField
-              type={INPUT_TYPE.EMAIL}
-              name="email"
-              placeholder="Enter Email"
-            />
-            <InputField
-              type={INPUT_TYPE.PASSWORD}
-              name="password"
-              placeholder="Enter Password"
-            />
-            <div className="mt-5">
-              <Button htmlType="submit" type="primary" className="mr-4">
-                Login
-              </Button>
-            </div>
+            {INPUT_FIELDS.map(({ TYPE, NAME, PLACEHOLDER }) => (
+              <InputField type={TYPE} name={NAME} placeholder={PLACEHOLDER} />
+            ))}
+            <Button htmlType={BUTTON.TYPE}>{BUTTON.TEXT}</Button>
           </Form>
         </Formik>
       </div>

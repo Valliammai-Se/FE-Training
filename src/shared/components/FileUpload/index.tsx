@@ -1,8 +1,14 @@
-import React, { ReactNode } from 'react';
-import type { UploadProps } from 'antd';
-import { Button, message, Upload } from 'antd';
-import styles from './FileUpload.module.scss';
-import { UploadFile } from 'antd/lib/upload/interface';
+import React, { ReactNode } from "react";
+import type { UploadProps } from "antd";
+import { message, Upload } from "antd";
+import styles from "./FileUpload.module.scss";
+import { UploadFile } from "antd/lib/upload/interface";
+import { FILE_STATUS } from "../../../enums/fileStatus.enum";
+import {
+  getFileErrorMessage,
+  getFileSuccessMessage,
+  SharedComponentsConstants
+} from "../../../constants/sharedComponents";
 
 interface FileUploadProps {
   children?: React.ReactNode;
@@ -27,60 +33,63 @@ const FileUpload = ({
   uploadHint,
   fileTypes,
   multiple,
-  handleChange,
+  handleChange
 }: FileUploadProps) => {
   const { Dragger } = Upload;
   const propsDragDrop: UploadProps = {
-    name: 'file',
+    name: SharedComponentsConstants.FILE_UPLOAD.name,
     multiple: multiple ? true : false,
     action: actionURL
       ? actionURL
-      : 'https://www.mocky.io/v2/5cc8019d300000980a055e76', //uploading URL
+      : SharedComponentsConstants.FILE_UPLOAD.mockUrl, //uploading URL
     headers: {
-      authorization: 'authorization-text',
+      authorization: SharedComponentsConstants.FILE_UPLOAD.authorization
     },
     accept: fileTypes,
     onChange(info) {
-      if (info.file.status !== 'uploading') {
+      if (info.file.status !== FILE_STATUS.UPLOADING) {
         handleChange(info.file);
       }
-      if (info.file.status === 'done') {
-        message.success(`${info.file.name} file uploaded successfully`);
-      } else if (info.file.status === 'error') {
-        message.error(`${info.file.name} file upload failed.`);
+      if (info.file.status === FILE_STATUS.DONE) {
+        message.success(getFileSuccessMessage(info.file.name));
+      } else if (info.file.status === FILE_STATUS.ERROR) {
+        message.error(getFileErrorMessage(info.file.name));
       }
     },
     onDrop(e) {
       handleChange(e.dataTransfer.files);
-    },
+    }
   };
   const propsGeneric: UploadProps = {
-    name: 'file',
-    action: 'https://www.mocky.io/v2/5cc8019d300000980a055e76',
+    name: SharedComponentsConstants.FILE_UPLOAD.name,
+    multiple: multiple ? true : false,
+    action: actionURL
+      ? actionURL
+      : SharedComponentsConstants.FILE_UPLOAD.mockUrl, //uploading URL
     headers: {
-      authorization: 'authorization-text',
+      authorization: SharedComponentsConstants.FILE_UPLOAD.authorization
     },
     onChange(info) {
-      if (info.file.status !== 'uploading') {
+      if (info.file.status !== FILE_STATUS.UPLOADING) {
         handleChange(info.file);
       }
-      if (info.file.status === 'done') {
-        message.success(`${info.file.name} file uploaded successfully`);
-      } else if (info.file.status === 'error') {
-        message.error(`${info.file.name} file upload failed.`);
+      if (info.file.status === FILE_STATUS.DONE) {
+        message.success(getFileSuccessMessage(info.file.name));
+      } else if (info.file.status === FILE_STATUS.ERROR) {
+        message.error(getFileErrorMessage(info.file.name));
       }
-    },
+    }
   };
   return (
-    <div className={styles['file-upload-container']}>
+    <div className={styles["file-upload-container"]}>
       {dragdrop ? (
         <Dragger {...propsDragDrop}>
-          <p className={styles['ant-upload-drag-icon']}>{uploadIcon}</p>
-          <p className={styles['ant-upload-text']}>{uploadText}</p>
-          <p className={styles['ant-upload-hint']}>{uploadHint}</p>
+          <p className={styles["ant-upload-drag-icon"]}>{uploadIcon}</p>
+          <p className={styles["ant-upload-text"]}>{uploadText}</p>
+          <p className={styles["ant-upload-hint"]}>{uploadHint}</p>
         </Dragger>
       ) : (
-        <Upload {...propsGeneric} className={styles['file-upload']}>
+        <Upload {...propsGeneric} className={styles["file-upload"]}>
           {children}
         </Upload>
       )}
