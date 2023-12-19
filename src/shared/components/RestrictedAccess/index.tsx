@@ -1,8 +1,8 @@
 import React from "react";
-import { RESTRICTED_ACCESS_TEXT } from "../../../constants";
+import { SharedComponentsConstants } from "../../../constants/sharedComponents";
 
 function RestrictAccess() {
-  return <div>{RESTRICTED_ACCESS_TEXT}</div>;
+  return <div>{SharedComponentsConstants.RESTRICTED_ACCESS_TEXT}</div>;
 }
 
 export default RestrictAccess;

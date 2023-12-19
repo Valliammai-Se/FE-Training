@@ -7,12 +7,12 @@ import loginValidation from "./loginForm.validation";
 import useRedirect from "../../shared/hooks/useRedirect";
 
 import styles from "./loginForm.module.scss";
-import { LOGIN_FORM } from "../../constants";
+import { AuthConstants } from "../../constants/auth";
 
 const LoginForm = () => {
   const { navigateToHome } = useRedirect();
 
-  const { TITLE, INPUT_FIELDS, BUTTON } = LOGIN_FORM;
+  const { TITLE, INPUT_FIELDS, BUTTON } = AuthConstants.LOGIN_FORM;
 
   const handleSubmit: FormikConfig<User>["onSubmit"] = () => navigateToHome();
 

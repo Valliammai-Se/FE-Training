@@ -2,13 +2,16 @@ import React from "react";
 import { Menu } from "antd";
 import styles from "./navbar.module.scss";
 import Notification from "../Notification";
-import { LOGOUT_TEXT, LOGOUT_NOTIFICATION, NAVBAR } from "../../../constants";
+import { SharedComponentsConstants } from "../../../constants/sharedComponents";
 
 const Navbar = () => {
-  const handleClick = () => Notification(LOGOUT_NOTIFICATION);
+  const handleClick = () =>
+    Notification(SharedComponentsConstants.LOGOUT_NOTIFICATION);
   return (
-    <Menu onClick={handleClick} mode={NAVBAR.MODE}>
-      <Menu.Item className={styles["navbar-item"]}>{LOGOUT_TEXT}</Menu.Item>
+    <Menu onClick={handleClick} mode={SharedComponentsConstants.NAVBAR.MODE}>
+      <Menu.Item className={styles["navbar-item"]}>
+        {SharedComponentsConstants.LOGOUT_TEXT}
+      </Menu.Item>
     </Menu>
   );
 };

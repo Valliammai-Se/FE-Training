@@ -14,7 +14,6 @@ import BreadCrumb from "../../shared/components/BreadCrumb";
 import Accordion from "../../shared/components/Accordion";
 import SearchField from "../../shared/components/SearchField";
 import CustomAvatar from "../../shared/components/CustomAvatar";
-
 import FileUpload from "../../shared/components/FileUpload";
 import DeleteModal from "../../shared/components/DeleteModal";
 import Modal from "../../shared/components/Modal";
@@ -29,15 +28,8 @@ import Skeleton from "../../shared/components/Skeleton";
 import Radio from "../../shared/components/Radio";
 import Button from "../../shared/components/Button";
 import DropdownField from "../../shared/components/DropdownField";
-import {
-  BREADCRUMB_PARAMS,
-  LIST,
-  OPTIONS,
-  STEPPER_ITEMS,
-  TABLE,
-  TABS,
-  TIMELINE_ITEMS
-} from "../../constants";
+import { AppComponentsConstants } from "../../constants/appComponents";
+
 const AppComponents: FC = () => {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
@@ -149,7 +141,7 @@ const AppComponents: FC = () => {
           <Form>
             <DropdownField
               name="select"
-              options={OPTIONS}
+              options={AppComponentsConstants.OPTIONS}
               onChange={(value) => {
                 console.log(value);
               }}
@@ -165,7 +157,7 @@ const AppComponents: FC = () => {
           <Form>
             <DropdownField
               name="select"
-              options={OPTIONS}
+              options={AppComponentsConstants.OPTIONS}
               mode={"multiple"}
               onChange={(value) => {
                 console.log(value);
@@ -261,7 +253,7 @@ const AppComponents: FC = () => {
         <p className="mt-5 app-components__title">Checkbox Group:</p>
         <Checkbox
           group
-          options={OPTIONS}
+          options={AppComponentsConstants.OPTIONS}
           onChange={(_, event) => event && handleCheckboxGroup(event)}
         />
       </Col>
@@ -271,7 +263,7 @@ const AppComponents: FC = () => {
         <Formik initialValues={{}} onSubmit={() => {}}>
           <Form>
             <Radio
-              options={OPTIONS}
+              options={AppComponentsConstants.OPTIONS}
               value={radio}
               name="radio"
               onChange={(value) => {
@@ -290,18 +282,18 @@ const AppComponents: FC = () => {
 
       <Col span={11}>
         <p className="mt-5 app-components__title">Tabs: </p>
-        <Tabs items={TABS} />
+        <Tabs items={AppComponentsConstants.TABS} />
       </Col>
       <Col span={2} />
       <Col span={11}>
         <p className="mt-5 app-components__title">Breadcrumb: </p>
-        <BreadCrumb params={BREADCRUMB_PARAMS} />
+        <BreadCrumb params={AppComponentsConstants.BREADCRUMB_PARAMS} />
       </Col>
       <Col span={11}>
         <p className="mt-5 app-components__title">Accordion: </p>
         <Accordion
           defaultActiveKey="2"
-          accordionList={LIST}
+          accordionList={AppComponentsConstants.LIST}
           onChange={activeKeyChanged}
         />
       </Col>
@@ -309,16 +301,19 @@ const AppComponents: FC = () => {
 
       <Col span={11}>
         <p className="mt-5 app-components__title">Timeline: </p>
-        <Timeline items={TIMELINE_ITEMS} />
+        <Timeline items={AppComponentsConstants.TIMELINE_ITEMS} />
       </Col>
 
       <Col span={24}>
         <p className="mt-5 app-components__title">Steps:</p>
-        <Stepper items={STEPPER_ITEMS} />
+        <Stepper items={AppComponentsConstants.STEPPER_ITEMS} />
       </Col>
       <Col span={24}>
         <p className="mt-5 app-components__title">Table:</p>
-        <Table columns={TABLE.COLUMS} dataSource={TABLE.DATA} />
+        <Table
+          columns={AppComponentsConstants.TABLE.COLUMS}
+          dataSource={AppComponentsConstants.TABLE.DATA}
+        />
       </Col>
     </Row>
   );

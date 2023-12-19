@@ -1,7 +1,7 @@
 import React, { ChangeEvent, FC } from "react";
 import styles from "./searchComponent.module.scss";
 import Search from "antd/lib/input/Search";
-import { SEARCH_PLACEHOLDER } from "../../../constants";
+import { SharedComponentsConstants } from "../../../constants/sharedComponents";
 
 interface SearchComponentProps {
   onSearch: Function;
@@ -20,7 +20,7 @@ const SearchField: FC<SearchComponentProps> = (props) => {
   return (
     <div className={styles["search-component"]}>
       <Search
-        placeholder={SEARCH_PLACEHOLDER}
+        placeholder={SharedComponentsConstants.SEARCH_PLACEHOLDER}
         value={searchValue}
         allowClear
         onChange={onChange}

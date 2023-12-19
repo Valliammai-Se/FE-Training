@@ -4,7 +4,7 @@ import InputField from "../../../shared/components/InputField";
 import { validationSchema } from "./LoginValidation";
 import { Button } from "antd";
 import UserService from "../../../services/AuthService/auth.service";
-import { LOGIN_FORM } from "../../../constants";
+import { AuthConstants } from "../../../constants/auth";
 
 interface User {
   email: string;
@@ -14,7 +14,7 @@ interface User {
 const LoginForm = () => {
   const { loading, loginUser } = UserService();
 
-  const { INITIAL_VALUES, INPUT_FIELDS, BUTTON } = LOGIN_FORM;
+  const { INITIAL_VALUES, INPUT_FIELDS, BUTTON } = AuthConstants.LOGIN_FORM;
 
   const onSubmit = (user: User) => loginUser(user);
 

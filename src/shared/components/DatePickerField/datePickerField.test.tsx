@@ -7,7 +7,7 @@ import * as Yup from "yup";
 import { Button } from "antd";
 import moment from "moment";
 import { DOM_ELEMENT_ROLE } from "../../../enums/domElementRole.enum";
-import { DATE_FORMAT } from "../../../constants";
+import { SharedComponentsConstants } from "../../../constants/sharedComponents";
 
 const { getByText, getByRole, queryByText } = screen;
 
@@ -62,7 +62,7 @@ describe("<DatePicker />", () => {
   it("Should Render Today When Today Button is Clicked", async () => {
     const { user } = renderWithContext(<DatePicker name="startDate" />);
     const dateField = getByRole(DOM_ELEMENT_ROLE.TEXT_BOX);
-    const selectedDate = moment().format(DATE_FORMAT);
+    const selectedDate = moment().format(SharedComponentsConstants.DATE_FORMAT);
 
     await user.click(dateField);
     const today = getByText(/today/i);

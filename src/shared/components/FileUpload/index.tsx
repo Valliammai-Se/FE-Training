@@ -5,10 +5,10 @@ import styles from "./FileUpload.module.scss";
 import { UploadFile } from "antd/lib/upload/interface";
 import { FILE_STATUS } from "../../../enums/fileStatus.enum";
 import {
-  FILE_UPLOAD,
   getFileErrorMessage,
-  getFileSuccessMessage
-} from "../../../constants";
+  getFileSuccessMessage,
+  SharedComponentsConstants
+} from "../../../constants/sharedComponents";
 
 interface FileUploadProps {
   children?: React.ReactNode;
@@ -37,11 +37,13 @@ const FileUpload = ({
 }: FileUploadProps) => {
   const { Dragger } = Upload;
   const propsDragDrop: UploadProps = {
-    name: FILE_UPLOAD.name,
+    name: SharedComponentsConstants.FILE_UPLOAD.name,
     multiple: multiple ? true : false,
-    action: actionURL ? actionURL : FILE_UPLOAD.mockUrl, //uploading URL
+    action: actionURL
+      ? actionURL
+      : SharedComponentsConstants.FILE_UPLOAD.mockUrl, //uploading URL
     headers: {
-      authorization: FILE_UPLOAD.authorization
+      authorization: SharedComponentsConstants.FILE_UPLOAD.authorization
     },
     accept: fileTypes,
     onChange(info) {
@@ -59,11 +61,13 @@ const FileUpload = ({
     }
   };
   const propsGeneric: UploadProps = {
-    name: FILE_UPLOAD.name,
+    name: SharedComponentsConstants.FILE_UPLOAD.name,
     multiple: multiple ? true : false,
-    action: actionURL ? actionURL : FILE_UPLOAD.mockUrl, //uploading URL
+    action: actionURL
+      ? actionURL
+      : SharedComponentsConstants.FILE_UPLOAD.mockUrl, //uploading URL
     headers: {
-      authorization: FILE_UPLOAD.authorization
+      authorization: SharedComponentsConstants.FILE_UPLOAD.authorization
     },
     onChange(info) {
       if (info.file.status !== FILE_STATUS.UPLOADING) {

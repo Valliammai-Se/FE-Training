@@ -1,7 +1,10 @@
 import React from "react";
 import { ExclamationCircleFilled } from "@ant-design/icons";
 import { Modal } from "antd";
-import { DELETE_MODAL, getDeleteModalTitle } from "../../../constants";
+import {
+  SharedComponentsConstants,
+  getDeleteModalTitle
+} from "../../../constants/sharedComponents";
 
 interface DeleteModalProps {
   children: React.ReactNode;
@@ -23,9 +26,9 @@ const DeleteModal: React.FC<DeleteModalProps> = ({
       title: getDeleteModalTitle(resource),
       icon: <ExclamationCircleFilled />,
       content: description,
-      okText: DELETE_MODAL.okText,
-      okType: DELETE_MODAL.okType,
-      cancelText: DELETE_MODAL.cancelText,
+      okText: SharedComponentsConstants.DELETE_MODAL.okText,
+      okType: SharedComponentsConstants.DELETE_MODAL.okType,
+      cancelText: SharedComponentsConstants.DELETE_MODAL.cancelText,
       onOk,
       onCancel
     });

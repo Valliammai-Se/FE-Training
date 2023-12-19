@@ -3,7 +3,7 @@ import { Select } from "antd";
 import styles from "./dropdownField.module.scss";
 import { Field, ErrorMessage } from "formik";
 import Error from "../Error";
-import { SELECT_PLACEHOLDER } from "../../../constants";
+import { SharedComponentsConstants } from "../../../constants/sharedComponents";
 
 interface DropdownFieldProps {
   name: string;
@@ -28,7 +28,9 @@ function DropdownField(props: DropdownFieldProps) {
             )}
             <Select
               options={options}
-              placeholder={placeholder ?? SELECT_PLACEHOLDER}
+              placeholder={
+                placeholder ?? SharedComponentsConstants.SELECT_PLACEHOLDER
+              }
               onChange={onChange}
               allowClear
               value={value}
