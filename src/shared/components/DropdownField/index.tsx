@@ -4,15 +4,17 @@ import styles from "./dropdownField.module.scss";
 import { Field, ErrorMessage } from "formik";
 import Error from "../Error";
 import { SharedComponentsConstants } from "../../../constants/sharedComponents";
+import { BaseOptionType } from "antd/lib/select";
+import { valueType } from "antd/lib/statistic/utils";
 
 interface DropdownFieldProps {
   name: string;
-  options?: any[];
+  options?: BaseOptionType[];
   title?: string;
   placeholder?: string;
-  value?: any;
+  value?: valueType;
   mode?: "multiple" | "tags";
-  onChange?: (value: any, option: any) => void;
+  onChange?: (value: valueType, option: BaseOptionType) => void;
 }
 
 function DropdownField(props: DropdownFieldProps) {
