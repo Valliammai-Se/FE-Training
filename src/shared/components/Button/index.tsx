@@ -1,6 +1,7 @@
 import { Button as AntButton } from 'antd';
 import { ButtonType } from 'antd/lib/button';
 import React, { FC, ReactNode } from 'react'
+import { styledClassnames } from '../../utils/styledClassnames';
 import styles from "./button.module.scss"
 
 interface ButtonProps {
@@ -9,6 +10,7 @@ interface ButtonProps {
     htmlType?: "reset" | "submit" | "button";
     type?: ButtonType
     className?: string;
+    moduleClassName?: string;
     icon?: any;
     disabled?: boolean;
     size?: "small"|"medium";
@@ -19,10 +21,13 @@ interface ButtonProps {
 }
 
 const Button: FC<ButtonProps> = (props) => {
-    const { clickHandler, children, htmlType = "button", className, icon, disabled, size, loading,name,target,href, type} = props;
+    const { clickHandler, children, htmlType = "button", className, moduleClassName, icon, disabled, size, loading,name,target,href, type} = props;
+
+    const globalClassnames = className && [className].join(" ")
+    const moduleClassnames = moduleClassName && styledClassnames(moduleClassName, styles)
 
     return (
-        <div className={`button ${styles[`${className}`]}`}>
+        <div className={`button ${moduleClassnames} ${globalClassnames}`}>
             <AntButton
                 loading={!!loading}
                 disabled={disabled}
