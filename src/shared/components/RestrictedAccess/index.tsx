@@ -1,11 +1,8 @@
-import React from 'react';
+import React from "react";
+import { SharedComponentsConstants } from "../../../constants/sharedComponents";
 
 function RestrictAccess() {
-    return (
-        <div>
-            You are not authorised to view this route !!
-        </div>
-    );
+  return <div>{SharedComponentsConstants.RESTRICTED_ACCESS_TEXT}</div>;
 }
 
 export default RestrictAccess;
