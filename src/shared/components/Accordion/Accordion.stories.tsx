@@ -16,7 +16,7 @@ const accordionList = [
   },
   {
     id: "2",
-    title: "Title 1",
+    title: "Title 2",
     description: "Description for title 2",
     showArrow: true
   },
