@@ -60,6 +60,7 @@
     ]
   },
   "devDependencies": {
+    "@bbbtech/storybook-formik": "^3.0.0",
     "@storybook/addon-actions": "^7.6.3",
     "@storybook/addon-essentials": "^7.6.3",
     "@storybook/addon-interactions": "^7.6.3",
