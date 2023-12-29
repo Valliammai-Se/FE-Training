@@ -9,24 +9,6 @@ export default {
   title: 'Components/Drawer',
   component: Drawer,
 } as Meta<typeof Drawer>;
-type Story = StoryObj<typeof Drawer>;
-
-
-export const Simple: Story = {
-  args: {
-    title: 'Drawer Title',
-    width: 300,
-    closable: true,
-    onClose: action('onClose'),
-    open: false,
-    closeIcon: null,
-    footer: null,
-    size: 'default',
-    zIndex: 1000,
-    placement: 'right',
-    children: <p>Drawer Content</p>,
-  }
-}
 
 export const Interactive = (args: drawerProps) => {
   const [isOpen, setIsOpen] = useState(false);
