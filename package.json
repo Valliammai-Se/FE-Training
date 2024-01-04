@@ -3,23 +3,24 @@
   "version": "0.1.0",
   "private": true,
   "dependencies": {
-    "antd": "^4.5.2",
-    "axios": "^0.19.2",
+    "antd": "^5.12.1",
+    "axios": "^1.6.2",
     "env-cmd": "^10.1.0",
-    "formik": "^2.1.5",
+    "formik": "^2.4.5",
     "hammerjs": "^2.0.8",
-    "npm": "^6.14.7",
-    "react": "^16.13.1",
-    "react-dom": "^16.13.1",
+    "moment": "^2.29.4",
+    "npm": "^10.2.4",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
     "react-otp-input": "^2.4.0",
-    "react-redux": "^7.2.1",
-    "react-router-dom": "^6.3.0",
-    "react-scripts": "5.0.0",
-    "redux": "^4.0.5",
-    "sass": "^1.49.7",
-    "serializr": "^2.0.3",
-    "typescript": "^4.0.3",
-    "yup": "^0.29.2"
+    "react-redux": "^9.0.1",
+    "react-router-dom": "^6.20.1",
+    "react-scripts": "5.0.1",
+    "redux": "^5.0.0",
+    "sass": "^1.69.5",
+    "serializr": "^3.0.2",
+    "typescript": "^4.9.5",
+    "yup": "^1.3.2"
   },
   "scripts": {
     "start": "react-scripts start",
@@ -29,10 +30,22 @@
     "build:staging": "env-cmd -f .env.staging react-scripts build",
     "build:production": "env-cmd -f .env.production react-scripts build",
     "test": "react-scripts test --verbose",
-    "eject": "react-scripts eject"
+    "eject": "react-scripts eject",
+    "storybook": "storybook dev",
+    "build-storybook": "storybook build -s public"
   },
   "eslintConfig": {
-    "extends": "react-app"
+    "extends": "react-app",
+    "overrides": [
+      {
+        "files": [
+          "**/*.stories.*"
+        ],
+        "rules": {
+          "import/no-anonymous-default-export": "off"
+        }
+      }
+    ]
   },
   "browserslist": {
     "production": [
@@ -47,17 +60,32 @@
     ]
   },
   "devDependencies": {
-    "@testing-library/jest-dom": "^5.16.5",
-    "@testing-library/react": "^12.1.5",
-    "@testing-library/user-event": "^14.4.3",
-    "@types/jest": "^24.9.1",
-    "@types/node": "^12.12.53",
-    "@types/react": "^16.9.44",
-    "@types/react-dom": "^16.9.8",
-    "@types/react-redux": "^7.1.9",
+    "@storybook/addon-actions": "^7.6.3",
+    "@storybook/addon-essentials": "^7.6.3",
+    "@storybook/addon-interactions": "^7.6.3",
+    "@storybook/addon-links": "^7.6.3",
+    "@storybook/addon-mdx-gfm": "^7.6.3",
+    "@storybook/cli": "^7.6.3",
+    "@storybook/node-logger": "^7.6.3",
+    "@storybook/preset-create-react-app": "^7.6.3",
+    "@storybook/react": "^7.6.3",
+    "@storybook/react-webpack5": "^7.6.3",
+    "@storybook/testing-library": "^0.2.2",
+    "@testing-library/jest-dom": "^6.1.5",
+    "@testing-library/react": "^14.1.2",
+    "@testing-library/user-event": "^14.5.1",
+    "@types/jest": "^29.5.10",
+    "@types/node": "^20.10.3",
+    "@types/react": "^18.2.42",
+    "@types/react-dom": "^18.2.17",
+    "@types/react-redux": "^7.1.32",
     "@types/react-router-dom": "^5.3.3",
-    "@types/redux-logger": "^3.0.8",
-    "@types/yup": "^0.29.3",
-    "redux-logger": "^3.0.6"
+    "@types/redux-logger": "^3.0.12",
+    "@types/yup": "^0.29.14",
+    "babel-plugin-named-exports-order": "^0.0.2",
+    "prop-types": "^15.8.1",
+    "redux-logger": "^3.0.6",
+    "storybook": "^7.6.3",
+    "webpack": "^5.89.0"
   }
 }

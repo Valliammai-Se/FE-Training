@@ -1,5 +1,5 @@
 import { Breadcrumb, Dropdown, } from 'antd'
-import { Route } from 'antd/lib/breadcrumb/Breadcrumb';
+import { ItemType } from 'antd/es/breadcrumb/Breadcrumb';
 import React, { MouseEventHandler, ReactNode } from 'react'
 import { Link } from 'react-router-dom';
 
@@ -23,8 +23,8 @@ type BreadCrumbProps = {
 }
 
 
-const itemRender = (route: Route, params: any, routes: Route[], paths: string[]) => {
-  const last = routes.indexOf(route) === routes.length - 1;
+const itemRender = (route: ItemType, _: any, items: ItemType[], paths: string[]) => {
+  const last = items.indexOf(route) === items.length - 1;
   return last ? (
     <span>{route.breadcrumbName}</span>
   ) : (
@@ -33,17 +33,18 @@ const itemRender = (route: Route, params: any, routes: Route[], paths: string[])
 }
 
 
-
-const BreadCrumb = ({ routes, params,separator='/' }: BreadCrumbProps) => {
+const BreadCrumb = ({ routes, params, separator = '/' }: BreadCrumbProps) => {
   return (
     <div>
-       {routes? <Breadcrumb  separator={separator}>
- {routes.map((item,index) => <Breadcrumb.Item className={item.className} key={index} onClick={item.onClick}>
-              {item.title}
-          </Breadcrumb.Item> )}
+      {routes ?
+        <Breadcrumb separator={separator}>
+          {routes.map((item, index) => <Breadcrumb.Item className={item.className} key={index} onClick={item.onClick}>
+            {item.title}
+          </Breadcrumb.Item>)}
 
-  </Breadcrumb>:
-      <Breadcrumb routes={params}  separator={separator} itemRender={itemRender}/>}
+        </Breadcrumb>
+        : < Breadcrumb items={params} separator={separator} itemRender={itemRender} />
+      }
     </div>
   )
 }

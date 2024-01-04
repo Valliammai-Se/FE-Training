@@ -24,7 +24,7 @@ const OTPField: FC<OTPFieldProps> = (props) => {
 				<OtpInput
 					className={styles["otp-field"]}
 					value={value}
-					onChange={onChange}
+					onChange={(otp: string) => onChange?.(otp)}
 					numInputs={numInputs}
 				/>
 			</div>}
