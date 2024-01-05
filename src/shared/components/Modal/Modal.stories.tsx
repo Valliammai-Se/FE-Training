@@ -22,7 +22,7 @@ export const Simple = (args: ModalProps) => {
 
   return (
     <>
-      <Button type='primary' clickHandler={handleButtonClick}>Open Drawer</Button>
+      <Button type='primary' clickHandler={handleButtonClick}>Open Modal</Button>
       <Modal {...args} visible={isOpen} closeModal={handleDrawerClose} />
     </>
   );
@@ -31,6 +31,5 @@ export const Simple = (args: ModalProps) => {
 Simple.args = {
   children: <p>Modal Content</p>,
   title: 'Modal Title',
-  confirmLoading: true,
 };
 
