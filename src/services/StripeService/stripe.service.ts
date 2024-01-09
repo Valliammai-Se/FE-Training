@@ -3,6 +3,7 @@ import Notification from "../../shared/components/Notification";
 import { NotificationTypes } from "../../enums/notificationTypes";
 import { StripeCardElement } from "@stripe/stripe-js";
 import { useStripe } from "@stripe/react-stripe-js";
+import { StripePaymentMethodTypes } from "../../enums/stripePaymentMethodTypes.enum";
 
 const StripeService = () => {
   const [loading, setLoading] = useState<boolean>(false);
@@ -17,18 +18,18 @@ const StripeService = () => {
       if (!stripe) return;
       setLoading(true);
       const { error, paymentMethod } = await stripe.createPaymentMethod({
-        type: "card",
+        type: StripePaymentMethodTypes.CARD,
         card,
         billing_details: {
-          name,
-        },
+          name
+        }
       });
       if (paymentMethod?.id) return paymentMethod.id;
       else if (error?.message) {
         Notification({
           type: NotificationTypes.ERROR,
           message: "",
-          description: error.message,
+          description: error.message
         });
       }
     } catch (error) {
@@ -48,7 +49,7 @@ const StripeService = () => {
         Notification({
           type: NotificationTypes.SUCCESS,
           message: "",
-          description: `Payment ${paymentIntent.status}`,
+          description: `Payment ${paymentIntent.status}`
         });
         return true;
       }
@@ -56,7 +57,7 @@ const StripeService = () => {
         Notification({
           type: NotificationTypes.ERROR,
           message: "",
-          description: error.message,
+          description: error.message
         });
       }
     } catch (error) {
@@ -68,7 +69,7 @@ const StripeService = () => {
   return {
     loading,
     createStripePaymentMethod,
-    confirmStripePaymentIntent,
+    confirmStripePaymentIntent
   };
 };
 
