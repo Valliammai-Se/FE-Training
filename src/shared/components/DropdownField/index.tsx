@@ -4,7 +4,7 @@ import { Field, ErrorMessage, useField } from "formik";
 import Error from "../Error";
 import { BaseOptionType, DefaultOptionType } from "rc-select/lib/Select";
 
-import "./dropdownField.scss";
+import "./dropdownField.module.scss";
 
 interface DropdownProps<
   ValueType,
