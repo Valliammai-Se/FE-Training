@@ -16,5 +16,5 @@ export const Default: Story = {};
 Default.args = {
   name: "otp",
   numInputs: 4,
-  onChange: (value: string)=>action('onOkClick')(value),
+  onChange: (value: string)=>action('onChangeCalled')(value),
 }
