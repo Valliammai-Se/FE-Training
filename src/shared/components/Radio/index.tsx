@@ -3,7 +3,7 @@ import styles from "./radio.module.scss"
 import { Radio as AntRadio, CheckboxOptionType, RadioChangeEvent } from "antd";
 import { Field } from 'formik';
 
-interface RadioProps {
+export interface RadioProps {
     name: string
     value?: string | number
     options: CheckboxOptionType[]
