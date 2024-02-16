@@ -1,11 +1,11 @@
 import { Button as AntButton } from 'antd';
 import { ButtonType } from 'antd/lib/button';
-import React, { FC, ReactNode } from 'react'
+import React, { FC, MouseEvent, ReactNode } from 'react'
 import { styledClassnames } from '../../utils/styledClassnames';
 import styles from "./button.module.scss"
 
 interface ButtonProps {
-    clickHandler?: () => void;
+    clickHandler?: (event: MouseEvent) => void;
     children: ReactNode
     htmlType?: "reset" | "submit" | "button";
     type?: ButtonType
