@@ -1,4 +1,4 @@
-import { ButtonHTMLType } from "antd/lib/button/button";
+import { ButtonHTMLType } from "antd/lib/button/buttonHelpers";
 import { INPUT_TYPE } from "../enums/inputType";
 
 export const AuthConstants = {
