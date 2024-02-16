@@ -1,12 +1,12 @@
 import React from "react";
 import {
   DatePicker as AntDatePicker,
-  DatePickerProps as AntDatePickerProps,
+  DatePickerProps as AntDatePickerProps
 } from "antd";
 import styles from "./datePickerField.module.scss";
 import { ErrorMessage, Field, useField } from "formik";
 import Error from "../Error";
-import { DATE_FORMAT } from "../../constants/date";
+import { SharedComponentsConstants } from "../../../constants/sharedComponents";
 
 interface DatePickerProps {
   name: string;
@@ -29,7 +29,7 @@ const DatePickerWithFormik = (props: DatePickerProps & AntDatePickerProps) => {
   const [, , { setValue }] = useField(props.name);
 
   const handleChange: AntDatePickerProps["onChange"] = (date) =>
-    setValue(date?.format(DATE_FORMAT));
+    setValue(date?.format(SharedComponentsConstants.DATE_FORMAT));
 
   return (
     <>

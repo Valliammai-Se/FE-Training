@@ -3,6 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "dependencies": {
+    "@stripe/react-stripe-js": "^2.4.0",
+    "@stripe/stripe-js": "^2.2.2",
     "antd": "^5.12.1",
     "axios": "^1.6.2",
     "env-cmd": "^10.1.0",

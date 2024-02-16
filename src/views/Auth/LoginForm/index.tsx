@@ -4,43 +4,34 @@ import InputField from "../../../shared/components/InputField";
 import { validationSchema } from "./LoginValidation";
 import { Button } from "antd";
 import UserService from "../../../services/AuthService/auth.service";
-import { useNavigate } from "react-router-dom";
-import { AppRoutes } from "../../../routes/routeConstants/appRoutes";
-import { AuthContext } from "../../../context/AuthContext";
+import { AuthConstants } from "../../../constants/auth";
 
 interface User {
   email: string;
   password: string;
 }
 
-const initialValue = {
-  email: "abc@123.com",
-  password: "test@1234",
-};
+const LoginForm = () => {
+  const { loading, loginUser } = UserService();
 
-const LoginForm = (props: any) => {
-  const { error, loading, loginUser } = UserService();
+  const { INITIAL_VALUES, INPUT_FIELDS, BUTTON } = AuthConstants.LOGIN_FORM;
 
-
-  const onSubmit = (user: User) => {
-    loginUser(user);
-  };
+  const onSubmit = (user: User) => loginUser(user);
 
   return (
     <div>
       <Formik
-        initialValues={initialValue}
+        initialValues={INITIAL_VALUES}
         onSubmit={onSubmit}
         validationSchema={validationSchema}
       >
         <Form>
-          <InputField type="email" name="email" placeholder="Enter email" />
-          <InputField
-            type="password"
-            name="password"
-            placeholder="Enter password"
-          />
-          <Button htmlType="submit">Login</Button>
+          {INPUT_FIELDS.map(({ TYPE, NAME, PLACEHOLDER }) => (
+            <InputField type={TYPE} name={NAME} placeholder={PLACEHOLDER} />
+          ))}
+          <Button htmlType={BUTTON.TYPE} loading={loading}>
+            {BUTTON.TEXT}
+          </Button>
         </Form>
       </Formik>
     </div>
