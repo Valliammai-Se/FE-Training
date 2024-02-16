@@ -29,6 +29,13 @@ import Radio from "../../shared/components/Radio";
 import Button from "../../shared/components/Button";
 import DropdownField from "../../shared/components/DropdownField";
 import { AppComponentsConstants } from "../../constants/appComponents";
+import { Elements } from "@stripe/react-stripe-js";
+import { loadStripe } from "@stripe/stripe-js";
+import StripePayment from "../../shared/components/StripePayment";
+
+const stripePromise = loadStripe(
+  process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY ?? ""
+);
 
 const AppComponents: FC = () => {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
@@ -314,6 +321,16 @@ const AppComponents: FC = () => {
           columns={AppComponentsConstants.TABLE.COLUMS}
           dataSource={AppComponentsConstants.TABLE.DATA}
         />
+      </Col>
+      <Col span={24}>
+        <Row align="middle" justify="center">
+          <Col span={10}>
+            <h3>Stripe Payment:</h3>
+            <Elements stripe={stripePromise}>
+              <StripePayment />
+            </Elements>
+          </Col>
+        </Row>
       </Col>
     </Row>
   );
