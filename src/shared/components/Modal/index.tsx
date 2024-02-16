@@ -2,9 +2,8 @@ import React from 'react';
 import { Modal as CustomModal } from 'antd';
 import styles from './Modal.module.scss';
 
-interface ModalProps {
+export interface ModalProps {
   children?: React.ReactNode;
-  handleShow?: () => void;
   closeModal: () => void;
   handleOk?: () => void;
   visible: boolean;
