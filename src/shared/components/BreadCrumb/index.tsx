@@ -16,7 +16,7 @@ type RouteParams =
     breadcrumbName: string
   }
 
-type BreadCrumbProps = {
+export type BreadCrumbProps = {
   routes?: RouteItemType[]
   params: RouteParams[]
   separator?: ReactNode
