@@ -8,6 +8,10 @@ import Tabs from "../../shared/components/Tabs";
 import { INPUT_TYPE } from "../../enums/inputType";
 import Switch from "../../shared/components/Switch";
 import "./appComponents.scss";
+import DatePicker from "../../shared/components/DatePickerField";
+import Dropdown from "../../shared/components/DropdownField";
+import { Gender } from "../../enums/genders.enum";
+import OTPField from "../../shared/components/OTPField";
 import { tooltipPosition } from "../../enums/tooltipPosition";
 import Drawer from "../../shared/components/Drawer";
 import BreadCrumb from "../../shared/components/BreadCrumb";
@@ -76,263 +80,284 @@ const AppComponents: FC = () => {
   };
 
   return (
-    <Row className="app-components" align="top" gutter={[24, 24]}>
-      <Col span={24}>
-        <h1>App components</h1>
-      </Col>
-      <Col span={8}>
-        <p className="app-components__title">Drawer: </p>
-        <Drawer
-          closable={true}
-          onClose={OpenCloseDrawer}
-          open={isDrawerOpen}
-          placement="left"
-          title="Menu"
-        >
-          <p>This is the drawer</p>
-        </Drawer>
-        <Button clickHandler={OpenCloseDrawer}>Open</Button>
-      </Col>
-      <Col span={8}>
-        <p className="app-components__title">Tooltip: </p>
-        <Space>
-          <Tooltip title="This is a tooltip" placement={tooltipPosition.BOTTOM}>
-            <Button>Hover</Button>
-          </Tooltip>
-        </Space>
-      </Col>
+    <div className="app-components">
+      <h1 className="text-center text-decoration">App Components</h1>
+      <Formik
+        initialValues={{ startDate: "", gender: "", otp: "" }}
+        onSubmit={() => {}}
+      >
+        <Form>
+          <Space direction="vertical">
+            <Row className="app-components" align="top" gutter={[24, 24]}>
+              <Col span={24}>
+                <h1>App components</h1>
+              </Col>
+              <Col span={8}>
+                <p className="app-components__title">Drawer: </p>
+                <Drawer
+                  closable={true}
+                  onClose={OpenCloseDrawer}
+                  open={isDrawerOpen}
+                  placement="left"
+                  title="Menu"
+                >
+                  <p>This is the drawer</p>
+                </Drawer>
+                <Button clickHandler={OpenCloseDrawer}>Open</Button>
+              </Col>
+              <Col span={8}>
+                <p className="app-components__title">Tooltip: </p>
+                <Space>
+                  <Tooltip
+                    title="This is a tooltip"
+                    placement={tooltipPosition.BOTTOM}
+                  >
+                    <Button>Hover</Button>
+                  </Tooltip>
+                </Space>
+              </Col>
 
-      <Col span={8}>
-        <p className="app-components__title">Switch: </p>
-        <Switch />
-      </Col>
-      <Col span={8}>
-        <p className="mt-5 app-components__title">Button: </p>
-        <Row>
-          <Col span={8}>
-            <Button type="primary">Primary Button</Button>
-          </Col>
-          <Col span={8}>
-            <Button type="default">Default Button</Button>
-          </Col>
-          <Col span={8}>
-            <Button loading type="primary">
-              Loading Button
-            </Button>
-          </Col>
-        </Row>
-      </Col>
-      <Col span={8}>
-        <p className="mt-5 app-components__title">Search: </p>
-        <SearchField
-          setSearchValue={setSearchValue}
-          searchValue={searchValue}
-          onSearch={() => {}}
-        />
-      </Col>
-      <Col span={8}>
-        <p className="mt-5 app-components__title">Input: </p>
-        <Formik initialValues={{}} onSubmit={() => {}}>
-          <Form>
-            <InputField
-              type={INPUT_TYPE.TEXT}
-              name="input"
-              placeholder="Enter some text"
-            />
-          </Form>
-        </Formik>
-      </Col>
-      <Col span={8}>
-        <p className="mt-5 app-components__title">Select: </p>
-        <Formik initialValues={{}} onSubmit={() => {}}>
-          <Form>
-            <DropdownField
-              name="select"
-              options={AppComponentsConstants.OPTIONS}
-              onChange={(value) => {
-                console.log(value);
-              }}
-              placeholder={"Select"}
-            />
-          </Form>
-        </Formik>
-      </Col>
+              <Col span={8}>
+                <p className="app-components__title">Switch: </p>
+                <Switch />
+              </Col>
+              <Col span={8}>
+                <p className="mt-5 app-components__title">Button: </p>
+                <Row>
+                  <Col span={8}>
+                    <Button type="primary">Primary Button</Button>
+                  </Col>
+                  <Col span={8}>
+                    <Button type="default">Default Button</Button>
+                  </Col>
+                  <Col span={8}>
+                    <Button loading type="primary">
+                      Loading Button
+                    </Button>
+                  </Col>
+                </Row>
+              </Col>
+              <Col span={8}>
+                <p className="mt-5 app-components__title">Search: </p>
+                <SearchField
+                  setSearchValue={setSearchValue}
+                  searchValue={searchValue}
+                  onSearch={() => {}}
+                />
+              </Col>
+              <Col span={8}>
+                <p className="mt-5 app-components__title">Input: </p>
 
-      <Col span={8}>
-        <p className="mt-5 app-components__title">Select (Multiple): </p>
-        <Formik initialValues={{}} onSubmit={() => {}}>
-          <Form>
-            <DropdownField
-              name="select"
-              options={AppComponentsConstants.OPTIONS}
-              mode={"multiple"}
-              onChange={(value) => {
-                console.log(value);
-              }}
-              placeholder={"Select"}
-            />
-          </Form>
-        </Formik>
-      </Col>
+                <InputField
+                  type={INPUT_TYPE.TEXT}
+                  name="input"
+                  placeholder="Enter some text"
+                />
+                <DatePicker.Formik name="startDate" />
+                <Dropdown.Formik
+                  name="gender"
+                  placeholder="Choose Gender"
+                  options={[
+                    { label: "Male", value: Gender.MALE },
+                    { label: "Female", value: Gender.FEMALE }
+                  ]}
+                />
+                <OTPField.Formik name="otp" />
+                <div className="mt-5">
+                  <Button type="primary" className="mr-4">
+                    Primary Button
+                  </Button>
+                  <Button>Default Button</Button>
+                </div>
+              </Col>
+              <Col span={8}>
+                <p className="mt-5 app-components__title">Select: </p>
 
-      <Col span={8}>
-        <p className="mt-5 app-components__title">Avatar: </p>
+                <DropdownField
+                  name="select"
+                  options={AppComponentsConstants.OPTIONS}
+                  onChange={(value) => {
+                    console.log(value);
+                  }}
+                  placeholder={"Select"}
+                />
+              </Col>
 
-        <Row>
-          <Col span={8}>
-            <p>Small</p>
+              <Col span={8}>
+                <p className="mt-5 app-components__title">
+                  Select (Multiple):{" "}
+                </p>
 
-            <CustomAvatar name="Joe Pelz" size="small" />
-          </Col>
-          <Col span={8}>
-            <p>Large</p>
-            <CustomAvatar name="Tanya Cruz" size="large" />
-          </Col>
-          <Col span={8}>
-            <p>Unnamed</p>
-            <CustomAvatar name="" size="large" />
-          </Col>
-        </Row>
-      </Col>
-      <Col span={8}>
-        <p className="mt-5 app-components__title">File upload:</p>
-        <FileUpload handleChange={(value) => console.log(value)}>
-          <Button>Upload File</Button>
-        </FileUpload>
-      </Col>
+                <DropdownField
+                  name="select"
+                  options={AppComponentsConstants.OPTIONS}
+                  mode={"multiple"}
+                  onChange={(value) => {
+                    console.log(value);
+                  }}
+                  placeholder={"Select"}
+                />
+              </Col>
 
-      <Col span={8}>
-        <p className="mt-5 app-components__title">Drag and Drop:</p>
-        <FileUpload
-          dragdrop
-          handleChange={(values) => {
-            console.log(values);
-          }}
-          uploadIcon={<InboxOutlined />}
-          uploadText={
-            <p className="ant-upload-text">
-              Click or drag file to this area to upload
-            </p>
-          }
-        ></FileUpload>
-      </Col>
+              <Col span={8}>
+                <p className="mt-5 app-components__title">Avatar: </p>
 
-      <Col span={8}>
-        <p className="mt-5 app-components__title">Modal:</p>
-        <Modal
-          closeModal={handleCloseModal}
-          visible={isModalOpen}
-          title="Modal"
-          handleOk={handleCloseModal}
-          footer={modalFooter}
-        >
-          This is the Modal body
-        </Modal>
-        <Button clickHandler={handleOpenModal}>Open</Button>
-      </Col>
+                <Row>
+                  <Col span={8}>
+                    <p>Small</p>
 
-      <Col span={8}>
-        <p className="mt-5 app-components__title">Delete Modal:</p>
-        <DeleteModal
-          resource="component"
-          description="I recommend not to delete it though :("
-        >
-          <Button>Delete</Button>
-        </DeleteModal>
-      </Col>
+                    <CustomAvatar name="Joe Pelz" size="small" />
+                  </Col>
+                  <Col span={8}>
+                    <p>Large</p>
+                    <CustomAvatar name="Tanya Cruz" size="large" />
+                  </Col>
+                  <Col span={8}>
+                    <p>Unnamed</p>
+                    <CustomAvatar name="" size="large" />
+                  </Col>
+                </Row>
+              </Col>
+              <Col span={8}>
+                <p className="mt-5 app-components__title">File upload:</p>
+                <FileUpload handleChange={(value) => console.log(value)}>
+                  <Button>Upload File</Button>
+                </FileUpload>
+              </Col>
 
-      <Col span={8}>
-        <p className="mt-5 app-components__title">Loader:</p>
-        <Loader tip="Loading.." />
-      </Col>
+              <Col span={8}>
+                <p className="mt-5 app-components__title">Drag and Drop:</p>
+                <FileUpload
+                  dragdrop
+                  handleChange={(values) => {
+                    console.log(values);
+                  }}
+                  uploadIcon={<InboxOutlined />}
+                  uploadText={
+                    <p className="ant-upload-text">
+                      Click or drag file to this area to upload
+                    </p>
+                  }
+                ></FileUpload>
+              </Col>
 
-      <Col span={8}>
-        <p className="mt-5 app-components__title">Checkbox:</p>
-        <Checkbox
-          checked={checked}
-          onChange={(event) => event && handleCheckbox(event)}
-        >
-          Checkbox
-        </Checkbox>
-      </Col>
+              <Col span={8}>
+                <p className="mt-5 app-components__title">Modal:</p>
+                <Modal
+                  closeModal={handleCloseModal}
+                  visible={isModalOpen}
+                  title="Modal"
+                  handleOk={handleCloseModal}
+                  footer={modalFooter}
+                >
+                  This is the Modal body
+                </Modal>
+                <Button clickHandler={handleOpenModal}>Open</Button>
+              </Col>
 
-      <Col span={8}>
-        <p className="mt-5 app-components__title">Checkbox Group:</p>
-        <Checkbox
-          group
-          options={AppComponentsConstants.OPTIONS}
-          onChange={(_, event) => event && handleCheckboxGroup(event)}
-        />
-      </Col>
+              <Col span={8}>
+                <p className="mt-5 app-components__title">Delete Modal:</p>
+                <DeleteModal
+                  resource="component"
+                  description="I recommend not to delete it though :("
+                >
+                  <Button>Delete</Button>
+                </DeleteModal>
+              </Col>
 
-      <Col span={8}>
-        <p className="mt-5 app-components__title">Radio:</p>
-        <Formik initialValues={{}} onSubmit={() => {}}>
-          <Form>
-            <Radio
-              options={AppComponentsConstants.OPTIONS}
-              value={radio}
-              name="radio"
-              onChange={(value) => {
-                setRadio(value);
-                console.log(value);
-              }}
-            />
-          </Form>
-        </Formik>
-      </Col>
+              <Col span={8}>
+                <p className="mt-5 app-components__title">Loader:</p>
+                <Loader tip="Loading.." />
+              </Col>
 
-      <Col span={8}>
-        <p className="mt-5 app-components__title">Skeleton:</p>
-        <Skeleton />
-      </Col>
+              <Col span={8}>
+                <p className="mt-5 app-components__title">Checkbox:</p>
+                <Checkbox
+                  checked={checked}
+                  onChange={(event) => event && handleCheckbox(event)}
+                >
+                  Checkbox
+                </Checkbox>
+              </Col>
 
-      <Col span={11}>
-        <p className="mt-5 app-components__title">Tabs: </p>
-        <Tabs items={AppComponentsConstants.TABS} />
-      </Col>
-      <Col span={2} />
-      <Col span={11}>
-        <p className="mt-5 app-components__title">Breadcrumb: </p>
-        <BreadCrumb params={AppComponentsConstants.BREADCRUMB_PARAMS} />
-      </Col>
-      <Col span={11}>
-        <p className="mt-5 app-components__title">Accordion: </p>
-        <Accordion
-          defaultActiveKey="2"
-          accordionList={AppComponentsConstants.LIST}
-          onChange={activeKeyChanged}
-        />
-      </Col>
-      <Col span={2} />
+              <Col span={8}>
+                <p className="mt-5 app-components__title">Checkbox Group:</p>
+                <Checkbox
+                  group
+                  options={AppComponentsConstants.OPTIONS}
+                  onChange={(_, event) => event && handleCheckboxGroup(event)}
+                />
+              </Col>
 
-      <Col span={11}>
-        <p className="mt-5 app-components__title">Timeline: </p>
-        <Timeline items={AppComponentsConstants.TIMELINE_ITEMS} />
-      </Col>
+              <Col span={8}>
+                <p className="mt-5 app-components__title">Radio:</p>
 
-      <Col span={24}>
-        <p className="mt-5 app-components__title">Steps:</p>
-        <Stepper items={AppComponentsConstants.STEPPER_ITEMS} />
-      </Col>
-      <Col span={24}>
-        <p className="mt-5 app-components__title">Table:</p>
-        <Table
-          columns={AppComponentsConstants.TABLE.COLUMS}
-          dataSource={AppComponentsConstants.TABLE.DATA}
-        />
-      </Col>
-      <Col span={24}>
-        <Row align="middle" justify="center">
-          <Col span={10}>
-            <h3>Stripe Payment:</h3>
-            <Elements stripe={stripePromise}>
-              <StripePayment />
-            </Elements>
-          </Col>
-        </Row>
-      </Col>
-    </Row>
+                <Radio
+                  options={AppComponentsConstants.OPTIONS}
+                  value={radio}
+                  name="radio"
+                  onChange={(value) => {
+                    setRadio(value);
+                    console.log(value);
+                  }}
+                />
+              </Col>
+
+              <Col span={8}>
+                <p className="mt-5 app-components__title">Skeleton:</p>
+                <Skeleton />
+              </Col>
+
+              <Col span={11}>
+                <p className="mt-5 app-components__title">Tabs: </p>
+                <Tabs items={AppComponentsConstants.TABS} />
+              </Col>
+              <Col span={2} />
+              <Col span={11}>
+                <p className="mt-5 app-components__title">Breadcrumb: </p>
+                <BreadCrumb params={AppComponentsConstants.BREADCRUMB_PARAMS} />
+              </Col>
+              <Col span={11}>
+                <p className="mt-5 app-components__title">Accordion: </p>
+                <Accordion
+                  defaultActiveKey="2"
+                  accordionList={AppComponentsConstants.LIST}
+                  onChange={activeKeyChanged}
+                />
+              </Col>
+              <Col span={2} />
+
+              <Col span={11}>
+                <p className="mt-5 app-components__title">Timeline: </p>
+                <Timeline items={AppComponentsConstants.TIMELINE_ITEMS} />
+              </Col>
+
+              <Col span={24}>
+                <p className="mt-5 app-components__title">Steps:</p>
+                <Stepper items={AppComponentsConstants.STEPPER_ITEMS} />
+              </Col>
+              <Col span={24}>
+                <p className="mt-5 app-components__title">Table:</p>
+                <Table
+                  columns={AppComponentsConstants.TABLE.COLUMS}
+                  dataSource={AppComponentsConstants.TABLE.DATA}
+                />
+              </Col>
+              <Col span={24}>
+                <Row align="middle" justify="center">
+                  <Col span={10}>
+                    <h3>Stripe Payment:</h3>
+                    <Elements stripe={stripePromise}>
+                      <StripePayment />
+                    </Elements>
+                  </Col>
+                </Row>
+              </Col>
+            </Row>
+          </Space>
+        </Form>
+      </Formik>
+    </div>
   );
 };
 

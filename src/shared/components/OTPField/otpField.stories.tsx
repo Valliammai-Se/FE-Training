@@ -1,20 +1,19 @@
-import { Meta, StoryObj, } from '@storybook/react';
-import OTPField from '.';
-import withFormik from '@bbbtech/storybook-formik';
-import { action } from '@storybook/addon-actions';
-
+import { Meta, StoryObj } from "@storybook/react";
+import OTPField from ".";
+import withFormik from "@bbbtech/storybook-formik";
+import { action } from "@storybook/addon-actions";
 
 export default {
-  title: 'Components/OtpField',
+  title: "Components/OtpField",
   component: OTPField,
-  decorators: [withFormik],
+  decorators: [withFormik]
 } as Meta;
-type Story = StoryObj<typeof OTPField>;
+type Story = StoryObj<typeof OTPField.Formik>;
 
 export const Default: Story = {};
 
 Default.args = {
   name: "otp",
   numInputs: 4,
-  onChange: (value: string)=>action('onChangeCalled')(value),
-}
+  onChange: (value: string) => action("onChangeCalled")(value)
+};
