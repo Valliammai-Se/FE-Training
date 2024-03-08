@@ -19,6 +19,7 @@ interface FileUploadProps {
   fileTypes?: string;
   actionURL?: string;
   multiple?: boolean;
+  maxCount?: number;
   handleChange: (file: FileList | UploadFile<any>) => void;
 }
 
@@ -33,6 +34,7 @@ const FileUpload = ({
   uploadHint,
   fileTypes,
   multiple,
+  maxCount,
   handleChange
 }: FileUploadProps) => {
   const { Dragger } = Upload;
@@ -69,6 +71,7 @@ const FileUpload = ({
     headers: {
       authorization: SharedComponentsConstants.FILE_UPLOAD.authorization
     },
+    maxCount: maxCount,
     onChange(info) {
       if (info.file.status !== FILE_STATUS.UPLOADING) {
         handleChange(info.file);

@@ -6,7 +6,7 @@ import {
   getDeleteModalTitle
 } from "../../../constants/sharedComponents";
 
-interface DeleteModalProps {
+export interface DeleteModalProps {
   children: React.ReactNode;
   resource: string;
   onOk?: () => void;
