@@ -1,7 +1,7 @@
 import { Drawer as AntdDrawer, DrawerProps } from 'antd'
 import React, { ReactNode,FC } from 'react'
 
-type drawerProps = {
+export type drawerProps = {
   title: ReactNode,
   width?: number,
   closable: boolean,
