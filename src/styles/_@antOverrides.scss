@@ -27,23 +27,44 @@
     border-color: $button-primary-border-color;
     border-radius: $button-primary-border-radius;
   }
+
+  &::before {
+    opacity: 0;
+  }
 }
 
 /* Checkbox */
+
 .ant-checkbox-wrapper {
-  &:hover {
+  
     .ant-checkbox-inner {
       border-color: $checkbox-hover-border-color;
-    }
-  }
-  .ant-checkbox-checked {
-    .ant-checkbox-inner {
-      background-color: $checkbox-bg-color;
-      border-color: $checkbox-hover-border-color !important;
+      width: 22px;
+      height: 22px;
+      padding:10px;
+      border-radius: 4px;  
     }
 
+  .ant-checkbox-checked {
+    
+    .ant-checkbox-inner {
+      background-color: $checkbox-bg-color;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius:4px;
+      width: 22px;
+      height: 22px;
+      padding:10px;
+      border-color: $checkbox-hover-border-color !important;
+      &:hover {
+        border-radius: 8px;
+        border:0px;
+      }
+    }
     &::after {
       border-color: $checkbox-hover-border-color;
+      border-radius: 4px;
     }
   }
 }
@@ -100,4 +121,13 @@
       box-shadow: $select-focus-box-shadow !important;
     }
   }
+}
+
+.ant-select:not(.ant-select-customize-input) .ant-select-selector {
+  border-radius: 4px;
+}
+
+
+.ant-switch-checked {
+  background-color: $primary-color !important;
 }

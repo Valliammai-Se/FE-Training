@@ -4,7 +4,7 @@ import { Field, ErrorMessage, useField } from "formik";
 import Error from "../Error";
 import { BaseOptionType, DefaultOptionType } from "rc-select/lib/Select";
 
-import "./dropdownField.scss";
+import styles from "./dropdownField.module.scss";
 
 interface DropdownProps<
   ValueType,
@@ -21,8 +21,8 @@ const Dropdown = <
   title,
   ...props
 }: DropdownProps<ValueType, OptionType>) => (
-  <div className={`dropdown-field`}>
-    {title && <div className="dropdown-field__title">{title}</div>}
+  <div className={styles["dropdown-field"]}>
+    {title && <div className={styles["dropdown-field__title"]}>{title}</div>}
     <Select {...props} />
   </div>
 );
@@ -30,12 +30,9 @@ const Dropdown = <
 const DropdownWithFormik = (props: ComponentProps<typeof Dropdown>) => {
   const [, , { setValue }] = useField(props.name);
 
-  const handleChange: ComponentProps<typeof Dropdown>["onChange"] = (value) =>
-    setValue(value);
-
   return (
     <>
-      <Field component={Dropdown} onChange={handleChange} {...props} />
+      <Field component={Dropdown} onChange={setValue} {...props} />
       <ErrorMessage name={props.name}>
         {(message) => <Error message={message} />}
       </ErrorMessage>

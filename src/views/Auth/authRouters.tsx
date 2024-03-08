@@ -7,16 +7,27 @@ import { AppRoutes, NavigationRoutes } from "../../routes/routeConstants/appRout
 
 const authRouter = () => {
   const routes: RouterProps[] = [
-    { path: AppRoutes.REGISTER, component: <RegisterForm/> },
-    { path: AppRoutes.LOGIN, component: <LoginForm/> },
+    { path: AppRoutes.REGISTER, component: <RegisterForm /> },
+    { path: AppRoutes.LOGIN, component: <LoginForm /> },
   ];
 
   return (
     <Routes>
-      {routes.map(({ component, ...routerProps }) => (
-        <Route {...routerProps} element={component} />
-      ))}
-      <Route  path="*" element={<Navigate to={NavigationRoutes.LOGIN}/>} />
+      {routes?.map((route, index) => {
+        return (
+          <Route key={index} path={route?.path} element={route?.component}>
+            {route.children &&
+              route.children.map(childRoute => (
+                <Route
+                  key={childRoute.path}
+                  path={childRoute.path}
+                  element={childRoute.component}
+                />
+              ))}
+          </Route>
+        );
+      })}
+      <Route path="*" element={<Navigate to={NavigationRoutes.LOGIN} />} />
     </Routes>
   );
 };

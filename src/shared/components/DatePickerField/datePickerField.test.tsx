@@ -6,6 +6,16 @@ import { Form, Formik } from "formik";
 import * as Yup from "yup";
 import { Button } from "antd";
 import moment from "moment";
+import { DOM_ELEMENT_ROLE } from "../../../enums/domElementRole.enum";
+import { SharedComponentsConstants } from "../../../constants/sharedComponents";
+
+const { getByText, getByRole, queryByText } = screen;
+
+const START_DATE_REQUIRED = "Start Date is a required Field";
+
+const validationSchema = Yup.object().shape({
+  startDate: Yup.date().required().label("Start Date")
+});
 
 const formikWrappedField = (
   props?: Omit<ComponentProps<typeof DatePicker.Formik>, "name">
@@ -13,9 +23,7 @@ const formikWrappedField = (
   <Formik
     initialValues={{ startDate: "" }}
     onSubmit={jest.fn()}
-    validationSchema={Yup.object().shape({
-      startDate: Yup.date().required().label("Start Date"),
-    })}
+    validationSchema={validationSchema}
   >
     <Form>
       <DatePicker.Formik name="startDate" {...props} />
@@ -30,7 +38,7 @@ describe("<DatePicker />", () => {
 
     renderWithContext(<DatePicker name="startDate" title={title} />);
 
-    expect(screen.getByText(title)).toBeInTheDocument();
+    expect(getByText(title)).toBeInTheDocument();
   });
 
   it("Should not Render Title if not passed", () => {
@@ -43,7 +51,7 @@ describe("<DatePicker />", () => {
 
   it("Should Render Selected Date", async () => {
     const { user } = renderWithContext(<DatePicker name="startDate" />);
-    const dateField = screen.getByRole("textbox");
+    const dateField = getByRole(DOM_ELEMENT_ROLE.TEXT_BOX);
     const selectedDate = "2023-02-02";
 
     await user.type(dateField, selectedDate);
@@ -53,11 +61,11 @@ describe("<DatePicker />", () => {
 
   it("Should Render Today When Today Button is Clicked", async () => {
     const { user } = renderWithContext(<DatePicker name="startDate" />);
-    const dateField = screen.getByRole("textbox");
-    const selectedDate = moment().format("YYYY-MM-DD");
+    const dateField = getByRole(DOM_ELEMENT_ROLE.TEXT_BOX);
+    const selectedDate = moment().format(SharedComponentsConstants.DATE_FORMAT);
 
     await user.click(dateField);
-    const today = screen.getByText(/today/i);
+    const today = getByText(/today/i);
 
     await user.click(today);
 
@@ -68,37 +76,35 @@ describe("<DatePicker />", () => {
 describe("<DatePicker.Formik />", () => {
   it("Should Show Error when validation Fails", async () => {
     const { user } = renderWithContext(formikWrappedField());
-    const submitButton = screen.getByRole("button", { name: "Add" });
+    const submitButton = getByRole(DOM_ELEMENT_ROLE.BUTTON, { name: "Add" });
 
     await user.click(submitButton);
 
-    expect(
-      screen.getByText(/Start Date is a required Field/i)
-    ).toBeInTheDocument();
+    expect(getByText(new RegExp(START_DATE_REQUIRED, "i"))).toBeInTheDocument();
   });
 
-  it.each([["Start Date is a required Field"]])(
+  it.each([[START_DATE_REQUIRED]])(
     "Should not show any errors when Form Loads",
     (errorMessage) => {
       renderWithContext(formikWrappedField());
-      expect(screen.queryByText(errorMessage)).toBeNull();
+      expect(queryByText(errorMessage)).toBeNull();
     }
   );
 
-  it.each([["Start Date is a required Field"]])(
+  it.each([[START_DATE_REQUIRED]])(
     "Should not Show Error when validation pass",
     async (errorMessage) => {
       const { user } = renderWithContext(formikWrappedField());
-      const dateField = screen.getByRole("textbox");
-      const submitButton = screen.getByRole("button", { name: "Add" });
+      const dateField = getByRole(DOM_ELEMENT_ROLE.TEXT_BOX);
+      const submitButton = getByRole(DOM_ELEMENT_ROLE.BUTTON, { name: "Add" });
 
       await user.click(dateField);
-      const today = screen.getByText(/today/i);
+      const today = getByText(/today/i);
 
       await user.click(today!);
       await user.click(submitButton);
 
-      expect(screen.queryByText(errorMessage)).not.toBeInTheDocument();
+      expect(queryByText(errorMessage)).not.toBeInTheDocument();
     }
   );
 });
