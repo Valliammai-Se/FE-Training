@@ -11,7 +11,7 @@ const { getByText, getByRole, getByTitle } = screen;
 
 const genderOptions = [
   { label: "Male", value: Gender.MALE },
-  { label: "Female", value: Gender.FEMALE },
+  { label: "Female", value: Gender.FEMALE }
 ];
 
 const initialValues = { gender: "" };
@@ -61,7 +61,8 @@ describe("<Dropdown />", () => {
 
     expect(
       Array.from(options.children).filter(
-        (elem) => elem.getAttribute(DOM_ELEMENT_ATTRIBUTE.ARIA_SELECTED) === "true"
+        (elem) =>
+          elem.getAttribute(DOM_ELEMENT_ATTRIBUTE.ARIA_SELECTED) === "true"
       ).length
     ).toBe(1);
   });
@@ -83,7 +84,8 @@ describe("<Dropdown />", () => {
 
     expect(
       Array.from(options.children).filter(
-        (elem) => elem.getAttribute(DOM_ELEMENT_ATTRIBUTE.ARIA_SELECTED) === "true"
+        (elem) =>
+          elem.getAttribute(DOM_ELEMENT_ATTRIBUTE.ARIA_SELECTED) === "true"
       ).length
     ).toBe(0);
   });
@@ -108,7 +110,8 @@ describe("<Dropdown.Formik />", () => {
 
     expect(
       Array.from(options.children).filter(
-        (elem) => elem.getAttribute(DOM_ELEMENT_ATTRIBUTE.ARIA_SELECTED) === "true"
+        (elem) =>
+          elem.getAttribute(DOM_ELEMENT_ATTRIBUTE.ARIA_SELECTED) === "true"
       ).length
     ).toBe(1);
   });
@@ -128,7 +131,8 @@ describe("<Dropdown.Formik />", () => {
 
     expect(
       Array.from(options.children).filter(
-        (elem) => elem.getAttribute(DOM_ELEMENT_ATTRIBUTE.ARIA_SELECTED) === "true"
+        (elem) =>
+          elem.getAttribute(DOM_ELEMENT_ATTRIBUTE.ARIA_SELECTED) === "true"
       ).length
     ).toBe(0);
   });
