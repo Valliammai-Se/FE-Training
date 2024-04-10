@@ -21,7 +21,7 @@ describe("<LoginForm />", () => {
     ["Password is a required field"],
     ["Email is a required field"],
     ["Email must be a valid email"],
-    ["Password must be at least 8 characters"],
+    ["Password must be at least 8 characters"]
   ])(
     "Shouldn't have validation errors when loading the form",
     async (errorMessage) => {
@@ -40,7 +40,7 @@ describe("<LoginForm />", () => {
       const { user } = renderWithContext(<LoginForm />);
 
       const submitButton = getByRole(DOM_ELEMENT_ROLE.BUTTON, {
-        name: /Login/i,
+        name: /Login/i
       });
 
       // Act
@@ -55,9 +55,9 @@ describe("<LoginForm />", () => {
     // Arrange
     const { user } = renderWithContext(<LoginForm />);
 
-    const passwordField = getByPlaceholderText("Enter Password");
+    const passwordField = getByPlaceholderText(/Enter Password/i);
     const submitButton = getByRole(DOM_ELEMENT_ROLE.BUTTON, {
-      name: /Login/i,
+      name: /Login/i
     });
 
     // Act
@@ -74,7 +74,7 @@ describe("<LoginForm />", () => {
 
     const emailField = getByPlaceholderText(/Enter Email/i);
     const submitButton = getByRole(DOM_ELEMENT_ROLE.BUTTON, {
-      name: /Login/i,
+      name: /Login/i
     });
 
     // Act
@@ -91,7 +91,7 @@ describe("<LoginForm />", () => {
 
     const emailField = getByPlaceholderText(/Enter Email/i);
     const submitButton = getByRole(DOM_ELEMENT_ROLE.BUTTON, {
-      name: /Login/i,
+      name: /Login/i
     });
 
     // Act
@@ -108,7 +108,7 @@ describe("<LoginForm />", () => {
 
     const passwordField = getByPlaceholderText(/Enter Password/i);
     const submitButton = getByRole(DOM_ELEMENT_ROLE.BUTTON, {
-      name: /Login/i,
+      name: /Login/i
     });
 
     // Act
@@ -133,7 +133,7 @@ describe("<LoginForm />", () => {
     const emailField = getByPlaceholderText(/Enter Email/i);
     const passwordField = getByPlaceholderText(/Enter Password/i);
     const submitButton = getByRole(DOM_ELEMENT_ROLE.BUTTON, {
-      name: /Login/i,
+      name: /Login/i
     });
 
     // Act

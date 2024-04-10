@@ -1,7 +1,7 @@
 import React from "react";
 import renderWithContext from "../../utils/renderWithContext";
 import Dropdown from ".";
-import { screen } from "@testing-library/react";
+import { getQueriesForElement, screen } from "@testing-library/react";
 import { Gender } from "../../../enums/genders.enum";
 import { Form, Formik } from "formik";
 import { DOM_ELEMENT_ROLE } from "../../../enums/domElementRole.enum";
@@ -93,27 +93,25 @@ describe("<Dropdown />", () => {
 
 describe("<Dropdown.Formik />", () => {
   it("Should Render Selected Option with Formik onChange", async () => {
-    const { user } = renderWithContext(formikWrappedField());
+    const { user, baseElement } = renderWithContext(formikWrappedField());
 
     const dropdown = getByRole(DOM_ELEMENT_ROLE.COMBOBOX) as HTMLInputElement;
 
     // Open Dropdown Menu
     await user.click(dropdown);
 
-    // Get Male Option
+    // Get Female Option
     const femaleOption = getByTitle("Female") as HTMLOptionElement;
 
     // Click Female Option
     await user.click(femaleOption);
 
-    const options = getByRole(DOM_ELEMENT_ROLE.LISTBOX);
+    const selectedOption =
+      getQueriesForElement(baseElement).getByLabelText("Female");
 
     expect(
-      Array.from(options.children).filter(
-        (elem) =>
-          elem.getAttribute(DOM_ELEMENT_ATTRIBUTE.ARIA_SELECTED) === "true"
-      ).length
-    ).toBe(1);
+      selectedOption.getAttribute(DOM_ELEMENT_ATTRIBUTE.ARIA_SELECTED)
+    ).toBe("true");
   });
 
   it("Should Render no value If no option selected with Formik onChange", async () => {

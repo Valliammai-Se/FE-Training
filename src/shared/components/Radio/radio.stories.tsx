@@ -1,14 +1,13 @@
-import { Meta } from '@storybook/react';
-import withFormik from '@bbbtech/storybook-formik';
-import { action } from '@storybook/addon-actions';
-import Radio, { RadioProps } from '.';
-import React from 'react';
-
+import { Meta } from "@storybook/react";
+import withFormik from "@bbbtech/storybook-formik";
+import { action } from "@storybook/addon-actions";
+import Radio, { Props } from ".";
+import React from "react";
 
 export default {
-  title: 'Components/Radio',
+  title: "Components/Radio",
   component: Radio,
-  decorators: [withFormik],
+  decorators: [withFormik]
 } as Meta;
 
 const options = [
@@ -27,15 +26,15 @@ const options = [
   {
     label: "Option 4",
     value: "4"
-  },
-]
+  }
+];
 
-export const Default = (args: RadioProps) => {
-  return <Radio {...args} />
-}
+export const Default = (args: Props) => {
+  return <Radio {...args} />;
+};
 
 Default.args = {
   name: "radio",
-  onChange: (value: string | number) => action('onChangeCalled')(value),
+  onChange: (value: string | number) => action("onChangeCalled")(value),
   options
-}
+};

@@ -3,5 +3,6 @@ export enum DOM_ELEMENT_ROLE {
   TEXT_BOX = "textbox",
   SWITCH = "switch",
   COMBOBOX = "combobox",
-  LISTBOX = "listbox"
+  LISTBOX = "listbox",
+  RADIO = "radio"
 }

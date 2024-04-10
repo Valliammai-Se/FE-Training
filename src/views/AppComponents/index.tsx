@@ -36,6 +36,7 @@ import { AppComponentsConstants } from "../../constants/appComponents";
 import { Elements } from "@stripe/react-stripe-js";
 import { loadStripe } from "@stripe/stripe-js";
 import StripePayment from "../../shared/components/StripePayment";
+import RadioButton from "../../shared/components/Radio";
 
 const stripePromise = loadStripe(
   process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY ?? ""
@@ -83,15 +84,12 @@ const AppComponents: FC = () => {
     <div className="app-components">
       <h1 className="text-center text-decoration">App Components</h1>
       <Formik
-        initialValues={{ startDate: "", gender: "", otp: "" }}
+        initialValues={{ startDate: "", gender: "", otp: "", framework: "" }}
         onSubmit={() => {}}
       >
         <Form>
           <Space direction="vertical">
             <Row className="app-components" align="top" gutter={[24, 24]}>
-              <Col span={24}>
-                <h1>App components</h1>
-              </Col>
               <Col span={8}>
                 <p className="app-components__title">Drawer: </p>
                 <Drawer
@@ -163,6 +161,14 @@ const AppComponents: FC = () => {
                   ]}
                 />
                 <OTPField.Formik name="otp" />
+                <RadioButton.Formik
+                  name="framework"
+                  options={[
+                    { label: "React", value: "react" },
+                    { label: "Angular", value: "angular" }
+                  ]}
+                  label="Category"
+                />
                 <div className="mt-5">
                   <Button type="primary" className="mr-4">
                     Primary Button
@@ -296,9 +302,9 @@ const AppComponents: FC = () => {
                   options={AppComponentsConstants.OPTIONS}
                   value={radio}
                   name="radio"
-                  onChange={(value) => {
-                    setRadio(value);
-                    console.log(value);
+                  onChange={(event) => {
+                    setRadio(event.target.value);
+                    console.log(event.target.value);
                   }}
                 />
               </Col>
