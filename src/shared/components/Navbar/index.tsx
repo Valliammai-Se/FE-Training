@@ -1,22 +1,19 @@
 import React from "react";
-import { Menu } from 'antd';
-import "./navbar.scss";
+import { Menu } from "antd";
+import styles from "./navbar.module.scss";
 import Notification from "../Notification";
-import { NotificationTypes } from "../../../enums/notificationTypes";
+import { SharedComponentsConstants } from "../../../constants/sharedComponents";
 
-const Navbar = (props: any) => {
-
-  const handleClick = () => {
-    Notification({ message: "Logout", description: "user loggedout successfully", type: NotificationTypes.SUCCESS })
-  };
-
+const Navbar = () => {
+  const handleClick = () =>
+    Notification(SharedComponentsConstants.LOGOUT_NOTIFICATION);
   return (
-    <Menu onClick={handleClick} mode="horizontal">
-      <Menu.Item className="navbar-item" key="alipay">
-        Logouts
-        </Menu.Item>
+    <Menu onClick={handleClick} mode={SharedComponentsConstants.NAVBAR.MODE}>
+      <Menu.Item className={styles["navbar-item"]}>
+        {SharedComponentsConstants.LOGOUT_TEXT}
+      </Menu.Item>
     </Menu>
   );
-}
+};
 
 export default Navbar;

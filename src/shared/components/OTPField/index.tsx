@@ -3,7 +3,7 @@ import OtpInput, { OtpInputProps } from "react-otp-input";
 import { ErrorMessage, Field, useField } from "formik";
 import Error from "../Error";
 
-import "./otpField.scss";
+import styles from "./otpField.module.scss";
 
 interface OTPFieldProps extends Omit<OtpInputProps, "numInputs"> {
   numInputs?: number;
@@ -14,8 +14,12 @@ interface OTPFieldFormikProps extends Partial<OTPFieldProps> {
 }
 
 const OTPField = ({ numInputs = 6, ...props }: OTPFieldProps) => (
-  <div className="otp__container">
-    <OtpInput className="otp-field" numInputs={numInputs} {...props} />
+  <div className={styles["otp__container"]}>
+    <OtpInput
+      className={styles["otp-field"]}
+      numInputs={numInputs}
+      {...props}
+    />
   </div>
 );
 

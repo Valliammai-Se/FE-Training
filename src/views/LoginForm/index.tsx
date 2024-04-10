@@ -1,46 +1,36 @@
-import React, { FC } from "react";
+import React from "react";
 import { Form, Formik, FormikConfig } from "formik";
 import { User } from "../../models/user.model";
 import InputField from "../../shared/components/InputField";
 import { Button } from "antd";
 import loginValidation from "./loginForm.validation";
-import { useNavigate } from "react-router-dom";
-import { AppRoutes } from "../../routes/routeConstants/appRoutes";
+import useRedirect from "../../shared/hooks/useRedirect";
 
-import "./loginForm.scss";
+import styles from "./loginForm.module.scss";
+import { AuthConstants } from "../../constants/auth";
 
-interface LoginFormProps {}
+const LoginForm = () => {
+  const { navigateToHome } = useRedirect();
 
-const LoginForm: FC<LoginFormProps> = ({}) => {
-  const navigate = useNavigate();
+  const { TITLE, INPUT_FIELDS, BUTTON } = AuthConstants.LOGIN_FORM;
 
-  const handleSubmit: FormikConfig<User>["onSubmit"] = () =>
-    navigate(AppRoutes.HOME);
+  const handleSubmit: FormikConfig<User>["onSubmit"] = () => navigateToHome();
 
   return (
-    <div className="login-form">
-      <h1>Welcome</h1>
+    <div className={styles["login-form"]}>
+      <h1>{TITLE}</h1>
       <div>
         <Formik
           initialValues={new User()}
           validationSchema={loginValidation}
           onSubmit={handleSubmit}
         >
-          {({}) => (
-            <Form>
-              <InputField type="email" name="email" placeholder="Enter Email" />
-              <InputField
-                type="password"
-                name="password"
-                placeholder="Enter Password"
-              />
-              <div className="mt-5">
-                <Button htmlType="submit" type="primary" className="mr-4">
-                  Login
-                </Button>
-              </div>
-            </Form>
-          )}
+          <Form>
+            {INPUT_FIELDS.map(({ TYPE, NAME, PLACEHOLDER }) => (
+              <InputField type={TYPE} name={NAME} placeholder={PLACEHOLDER} />
+            ))}
+            <Button htmlType={BUTTON.TYPE}>{BUTTON.TEXT}</Button>
+          </Form>
         </Formik>
       </div>
     </div>

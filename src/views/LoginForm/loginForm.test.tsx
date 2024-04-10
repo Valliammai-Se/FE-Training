@@ -4,6 +4,9 @@ import LoginForm from ".";
 import renderWithContext from "../../shared/utils/renderWithContext";
 import * as router from "react-router";
 import { AppRoutes } from "../../routes/routeConstants/appRoutes";
+import { DOM_ELEMENT_ROLE } from "../../enums/domElementRole.enum";
+
+const { getByText, getByPlaceholderText, getByRole, queryByText } = screen;
 
 describe("<LoginForm />", () => {
   it("Welcome should be in the document", () => {
@@ -11,14 +14,14 @@ describe("<LoginForm />", () => {
     renderWithContext(<LoginForm />);
 
     //Assert
-    expect(screen.getByText(/Welcome/i)).toBeInTheDocument();
+    expect(getByText(/Welcome/i)).toBeInTheDocument();
   });
 
   it.each([
     ["Password is a required field"],
     ["Email is a required field"],
     ["Email must be a valid email"],
-    ["Password must be at least 8 characters"],
+    ["Password must be at least 8 characters"]
   ])(
     "Shouldn't have validation errors when loading the form",
     async (errorMessage) => {
@@ -26,7 +29,7 @@ describe("<LoginForm />", () => {
       renderWithContext(<LoginForm />);
 
       //Assert
-      expect(screen.queryByText(errorMessage)).toBeNull();
+      expect(queryByText(errorMessage)).toBeNull();
     }
   );
 
@@ -36,15 +39,15 @@ describe("<LoginForm />", () => {
       // Arrange
       const { user } = renderWithContext(<LoginForm />);
 
-      const submitButton = screen.getByRole("button", {
-        name: /Login/i,
+      const submitButton = getByRole(DOM_ELEMENT_ROLE.BUTTON, {
+        name: /Login/i
       });
 
       // Act
       await user.click(submitButton);
 
       // Assert
-      expect(screen.getByText(errorMessage)).toBeInTheDocument();
+      expect(getByText(errorMessage)).toBeInTheDocument();
     }
   );
 
@@ -52,9 +55,9 @@ describe("<LoginForm />", () => {
     // Arrange
     const { user } = renderWithContext(<LoginForm />);
 
-    const passwordField = screen.getByPlaceholderText("Enter Password");
-    const submitButton = screen.getByRole("button", {
-      name: /Login/i,
+    const passwordField = getByPlaceholderText(/Enter Password/i);
+    const submitButton = getByRole(DOM_ELEMENT_ROLE.BUTTON, {
+      name: /Login/i
     });
 
     // Act
@@ -62,16 +65,16 @@ describe("<LoginForm />", () => {
     await user.click(submitButton);
 
     // Assert
-    expect(screen.getByText(/Email is a required field/i)).toBeInTheDocument();
+    expect(getByText(/Email is a required field/i)).toBeInTheDocument();
   });
 
   it("Should Show Password Validation Error when submitting form with valid email & empty password", async () => {
     // Arrange
     const { user } = renderWithContext(<LoginForm />);
 
-    const emailField = screen.getByPlaceholderText(/Enter Email/i);
-    const submitButton = screen.getByRole("button", {
-      name: /Login/i,
+    const emailField = getByPlaceholderText(/Enter Email/i);
+    const submitButton = getByRole(DOM_ELEMENT_ROLE.BUTTON, {
+      name: /Login/i
     });
 
     // Act
@@ -79,18 +82,16 @@ describe("<LoginForm />", () => {
     await user.click(submitButton);
 
     // Assert
-    expect(
-      screen.getByText(/Password is a required field/i)
-    ).toBeInTheDocument();
+    expect(getByText(/Password is a required field/i)).toBeInTheDocument();
   });
 
   it("Should Show Email Validation Error when entering invalid email", async () => {
     // Arrange
     const { user } = renderWithContext(<LoginForm />);
 
-    const emailField = screen.getByPlaceholderText(/Enter Email/i);
-    const submitButton = screen.getByRole("button", {
-      name: /Login/i,
+    const emailField = getByPlaceholderText(/Enter Email/i);
+    const submitButton = getByRole(DOM_ELEMENT_ROLE.BUTTON, {
+      name: /Login/i
     });
 
     // Act
@@ -98,18 +99,16 @@ describe("<LoginForm />", () => {
     await user.click(submitButton);
 
     // Assert
-    expect(
-      screen.getByText(/Email must be a valid email/i)
-    ).toBeInTheDocument();
+    expect(getByText(/Email must be a valid email/i)).toBeInTheDocument();
   });
 
   it("Should Show Password Validation Error when entering invalid password less than 7 characters", async () => {
     // Arrange
     const { user } = renderWithContext(<LoginForm />);
 
-    const passwordField = screen.getByPlaceholderText(/Enter Password/i);
-    const submitButton = screen.getByRole("button", {
-      name: /Login/i,
+    const passwordField = getByPlaceholderText(/Enter Password/i);
+    const submitButton = getByRole(DOM_ELEMENT_ROLE.BUTTON, {
+      name: /Login/i
     });
 
     // Act
@@ -118,7 +117,7 @@ describe("<LoginForm />", () => {
 
     // Assert
     expect(
-      screen.getByText(/Password must be at least 8 characters/i)
+      getByText(/Password must be at least 8 characters/i)
     ).toBeInTheDocument();
   });
 
@@ -131,10 +130,10 @@ describe("<LoginForm />", () => {
       .mockImplementation(() => navigateMockFn);
     const { user } = renderWithContext(<LoginForm />);
 
-    const emailField = screen.getByPlaceholderText(/Enter Email/i);
-    const passwordField = screen.getByPlaceholderText(/Enter Password/i);
-    const submitButton = screen.getByRole("button", {
-      name: /Login/i,
+    const emailField = getByPlaceholderText(/Enter Email/i);
+    const passwordField = getByPlaceholderText(/Enter Password/i);
+    const submitButton = getByRole(DOM_ELEMENT_ROLE.BUTTON, {
+      name: /Login/i
     });
 
     // Act

@@ -21,3 +21,5 @@
 npm-debug.log*
 
 input.json
+
+storybook-static

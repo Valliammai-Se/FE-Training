@@ -1,5 +1,5 @@
 import React, { FC } from "react";
-import "./error.scss"
+import styles from "./error.module.scss"
 
 interface ErrorMessageProps {
     message: string;
@@ -7,7 +7,7 @@ interface ErrorMessageProps {
 
 const ErrorMessage: FC<ErrorMessageProps> = ({ message }) => {
     return (
-        <div className="input__error">
+        <div className={styles["input__error"]}>
             { message }
         </div>
     )
