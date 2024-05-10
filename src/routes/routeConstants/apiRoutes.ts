@@ -1,5 +1,5 @@
 export const ApiRoutes = {
-  BASE_URL: process.env.REACT_APP_API_BASE_URL,
+  BASE_URL: import.meta.env.VITE_API_BASE_URL,
   USER_LOGIN: "/login",
   ATTACHMENTS: "/attachments",
   ATTACHMENTS_SPECIFIC: "/attachments/:id",

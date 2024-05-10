@@ -39,7 +39,7 @@ import StripePayment from "../../shared/components/StripePayment";
 import RadioButton from "../../shared/components/Radio";
 
 const stripePromise = loadStripe(
-  process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY ?? ""
+  import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY ?? ""
 );
 
 const AppComponents: FC = () => {

@@ -18,7 +18,7 @@ const AppRouter = () => {
     { path: AppRoutes.AUTH, component: <AuthWrapper /> },
     { path: AppRoutes.HOME, component: isAuthenticated(<Home />) },
   ];
-  if (Boolean(process.env.REACT_APP_UNDER_DEVELOPMENT)) {
+  if (Boolean(import.meta.env.VITE_UNDER_DEVELOPMENT)) {
     routes.push({
       path: AppRoutes.APP_COMPONENTS,
       component: <AppComponents />,
