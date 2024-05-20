@@ -5,6 +5,7 @@ import renderWithContext from "../../shared/utils/renderWithContext";
 import * as router from "react-router";
 import { AppRoutes } from "../../routes/routeConstants/appRoutes";
 import { DOM_ELEMENT_ROLE } from "../../enums/domElementRole.enum";
+import { vi } from 'vitest'
 
 const { getByText, getByPlaceholderText, getByRole, queryByText } = screen;
 
@@ -124,8 +125,8 @@ describe("<LoginForm />", () => {
   it("Should call navigate method with home route when Form submit", async () => {
     // Arrange
     // Mock navigate to check whether it is called with correct argument
-    const navigateMockFn = jest.fn();
-    const spyInstance = jest
+    const navigateMockFn = vi.fn();
+    const spyInstance = vi
       .spyOn(router, "useNavigate")
       .mockImplementation(() => navigateMockFn);
     const { user } = renderWithContext(<LoginForm />);

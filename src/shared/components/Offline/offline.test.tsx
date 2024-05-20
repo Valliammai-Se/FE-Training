@@ -1,12 +1,13 @@
 import React from "react";
 import renderWithContext from "../../utils/renderWithContext";
 import Offline from ".";
+import { SharedComponentsConstants } from "../../../constants/sharedComponents";
 
 describe("<Offline />", () => {
   it("Should Render Error Message When offline is true", () => {
-    const { container } = renderWithContext(<Offline isOffline />);
+    const { getByText } = renderWithContext(<Offline isOffline />);
 
-    expect(container.getElementsByClassName("offline").length).toBe(1);
+    expect(getByText(SharedComponentsConstants.OFFLINE_TEXT)).toBeInTheDocument();
   });
 
   it("Should Render Error Message When offline is false", () => {

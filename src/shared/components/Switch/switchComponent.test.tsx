@@ -4,18 +4,19 @@ import Switch, { SwitchProps } from ".";
 import renderWithContext from "../../utils/renderWithContext";
 import { screen } from "@testing-library/react";
 import { DOM_ELEMENT_ROLE } from "../../../enums/domElementRole.enum";
+import { vi } from 'vitest'
 
 const { getByRole } = screen;
 
 const getFormikWrappedField = (props?: Omit<SwitchProps, "name">) => (
-  <Formik initialValues={{ active: false }} onSubmit={jest.fn()}>
+  <Formik initialValues={{ active: false }} onSubmit={vi.fn()}>
     <Switch.Formik name="active" {...props} />
   </Formik>
 );
 
 describe("<SwitchComponent />", () => {
   it("Should onChange when clicked", async () => {
-    const mockChangeHandler = jest.fn();
+    const mockChangeHandler = vi.fn();
     const { user } = renderWithContext(
       getFormikWrappedField({ onChange: mockChangeHandler })
     );
