@@ -6,6 +6,7 @@ import { Gender } from "../../../enums/genders.enum";
 import { Form, Formik } from "formik";
 import { DOM_ELEMENT_ROLE } from "../../../enums/domElementRole.enum";
 import { DOM_ELEMENT_ATTRIBUTE } from "../../../enums/domElementAttribute";
+import { vi } from 'vitest'
 
 const { getByText, getByRole, getByTitle } = screen;
 
@@ -17,7 +18,7 @@ const genderOptions = [
 const initialValues = { gender: "" };
 
 const formikWrappedField = () => (
-  <Formik initialValues={initialValues} onSubmit={jest.fn()}>
+  <Formik initialValues={initialValues} onSubmit={vi.fn()}>
     <Form>
       <Dropdown.Formik name="gender" options={genderOptions} />
     </Form>
