@@ -7,6 +7,7 @@ import renderWithContext from "../../utils/renderWithContext";
 import * as Yup from "yup";
 import { INPUT_TYPE } from "../../../enums/inputType";
 import { DOM_ELEMENT_ROLE } from "../../../enums/domElementRole.enum";
+import { vi } from 'vitest'
 
 const { getByRole, getByText, getByPlaceholderText, queryByText } = screen;
 
@@ -18,7 +19,7 @@ const getFormikWrappedField = () => (
   <Formik
     initialValues={new User()}
     validationSchema={validationSchema}
-    onSubmit={jest.fn()}
+    onSubmit={vi.fn()}
   >
     <InputField
       name="email"

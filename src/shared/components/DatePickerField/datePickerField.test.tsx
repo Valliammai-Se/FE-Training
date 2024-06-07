@@ -5,9 +5,10 @@ import { screen } from "@testing-library/react";
 import { Form, Formik } from "formik";
 import * as Yup from "yup";
 import { Button } from "antd";
-import moment from "moment";
+import dayjs from 'dayjs'
 import { DOM_ELEMENT_ROLE } from "../../../enums/domElementRole.enum";
 import { SharedComponentsConstants } from "../../../constants/sharedComponents";
+import { vi } from 'vitest'
 
 const { getByText, getByRole, queryByText } = screen;
 
@@ -22,7 +23,7 @@ const formikWrappedField = (
 ) => (
   <Formik
     initialValues={{ startDate: "" }}
-    onSubmit={jest.fn()}
+    onSubmit={vi.fn()}
     validationSchema={validationSchema}
   >
     <Form>
@@ -62,7 +63,7 @@ describe("<DatePicker />", () => {
   it("Should Render Today When Today Button is Clicked", async () => {
     const { user } = renderWithContext(<DatePicker name="startDate" />);
     const dateField = getByRole(DOM_ELEMENT_ROLE.TEXT_BOX);
-    const selectedDate = moment().format(SharedComponentsConstants.DATE_FORMAT);
+    const selectedDate = dayjs().format(SharedComponentsConstants.DATE_FORMAT);
 
     await user.click(dateField);
     const today = getByText(/today/i);

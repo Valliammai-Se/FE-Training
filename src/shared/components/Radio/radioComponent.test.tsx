@@ -4,6 +4,7 @@ import RadioButton from ".";
 import { screen } from "@testing-library/react";
 import { Form, Formik } from "formik";
 import { DOM_ELEMENT_ROLE } from "../../../enums/domElementRole.enum";
+import { vi } from 'vitest'
 
 const { getByRole, getByText, getAllByRole } = screen;
 const { RADIO } = DOM_ELEMENT_ROLE;
@@ -11,7 +12,7 @@ const { RADIO } = DOM_ELEMENT_ROLE;
 const formikWrappedRadioButton = (
   props?: ComponentProps<typeof RadioButton.Formik>
 ) => (
-  <Formik initialValues={{ framework: "" }} onSubmit={jest.fn()}>
+  <Formik initialValues={{ framework: "" }} onSubmit={vi.fn()}>
     <Form>
       <RadioButton
         options={[
