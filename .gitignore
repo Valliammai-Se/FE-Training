@@ -1,3 +1,6 @@
+#env
+.env
+.env.*
 
 # dependencies
 /node_modules
@@ -21,3 +24,5 @@
 npm-debug.log*
 
 input.json
+
+storybook-static

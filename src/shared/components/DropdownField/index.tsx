@@ -1,51 +1,45 @@
-import React from "react";
-import { Select } from "antd";
-import "./dropdownField.scss";
-import { Field, ErrorMessage } from "formik";
+import React, { ComponentProps } from "react";
+import { Select, SelectProps } from "antd";
+import { Field, ErrorMessage, useField } from "formik";
 import Error from "../Error";
+import { BaseOptionType, DefaultOptionType } from "rc-select/lib/Select";
 
-interface DropdownFieldProps {
+import styles from "./dropdownField.module.scss";
+
+interface DropdownProps<
+  ValueType,
+  OptionType extends BaseOptionType | DefaultOptionType = DefaultOptionType
+> extends SelectProps<ValueType, OptionType> {
   name: string;
-  options?: any[];
   title?: string;
-  placeholder?: string;
-  value?: any;
-  onChange?: (value: any, option: any) => void;
 }
 
-function DropdownField(props: DropdownFieldProps) {
-  const {
-    name,
-    title,
-    options,
-    placeholder,
-    onChange,
-    value,
-  } = props;
+const Dropdown = <
+  ValueType,
+  OptionType extends BaseOptionType | DefaultOptionType = DefaultOptionType
+>({
+  title,
+  ...props
+}: DropdownProps<ValueType, OptionType>) => (
+  <div className={styles["dropdown-field"]}>
+    {title && <div className={styles["dropdown-field__title"]}>{title}</div>}
+    <Select {...props} />
+  </div>
+);
+
+const DropdownWithFormik = (props: ComponentProps<typeof Dropdown>) => {
+  const [, , { setValue }] = useField(props.name);
 
   return (
-    <Field name={name}>
-      {() => {
-        return (
-          <div
-            className={`dropdown-field`}
-          >
-            {title && <div className="dropdown-field__title">{title}</div>}
-            <Select
-              options={options}
-              placeholder={placeholder}
-              onChange={onChange}
-              allowClear
-              value={value}
-            />
-            <ErrorMessage name={name}>
-              {(message: string) => <Error message={message} />}
-            </ErrorMessage>
-          </div>
-        );
-      }}
-    </Field>
+    <>
+      <Field component={Dropdown} onChange={setValue} {...props} />
+      <ErrorMessage name={props.name}>
+        {(message) => <Error message={message} />}
+      </ErrorMessage>
+    </>
   );
-}
+};
 
-export default DropdownField;
+Dropdown.Formik = DropdownWithFormik;
+
+export default Dropdown;

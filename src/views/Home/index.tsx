@@ -6,6 +6,7 @@ const Home = (props: any) => {
         <div>
             <Navbar />
             Home Page
+          
         </div>
     )
 }
