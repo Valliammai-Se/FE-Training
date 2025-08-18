@@ -14,28 +14,26 @@ const UserService = () => {
 
 	const [error, setError] = useState<Error>();
 
-	const [loading, setLoading] = useState(false);
-
 	const { setAuthenticated } = AuthContext();
 
-	const loginUser = (data: User) => {
+	const loginUser = async (data: User, setLoading: React.Dispatch<React.SetStateAction<boolean>>) => {
 		setLoading(true);
 		return axiosInstance
 			.post(ApiRoutes.USER_LOGIN, data)
 			.then((response) => {
+				console.log("Login response", response);
+				
+				console.log(response);
 				const user = deserialize(User, response.data["user"]);
-				Notification({
-					message: "Login",
-					description: "Logged in successfully",
-					type: NotificationTypes.SUCCESS,
-				});
 				setAuthenticated(user);
-				navigate(AppRoutes.HOME);
+				navigate(AppRoutes.PRODUCTSLIST);
+			
 			})
 			.catch((error) => {
+				console.log("Login failed", error);
 				Notification({
-					message: "Login failed",
-					description: "incorrect email or password",
+					message: error.response.data.error.message || "Login failed",
+					description: '',
 					type: NotificationTypes.ERROR,
 				});
 			
@@ -48,7 +46,6 @@ const UserService = () => {
 
 	return {
 		error,
-		loading,
 		loginUser,
 	};
 };

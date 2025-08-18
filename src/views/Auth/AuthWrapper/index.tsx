@@ -1,10 +1,13 @@
 import React from "react";
-import AuthRouter from "../authRouters";
+import { Outlet } from "react-router-dom";
+import BackgroundImageContainer from "../../../shared/components/Login";
 
 
 const AuthWrapper = () => {
     return (
-        <AuthRouter />
+         <BackgroundImageContainer>
+        <Outlet />
+        </BackgroundImageContainer>
     )
 }
 

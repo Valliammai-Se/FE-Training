@@ -3,47 +3,54 @@ import {
   Routes,
   Route,
   BrowserRouter,
-  Navigate,
 } from "react-router-dom";
 import AuthWrapper from "../views/Auth/AuthWrapper";
-import isAuthenticated from "../shared/components/HOC/requireAuth";
-import Home from "../views/Home";
-import { RouterProps } from "../shared/types/route.type";
 import AppComponents from "../views/AppComponents";
 import { AppRoutes } from "./routeConstants/appRoutes";
-
-
+import LoginForm from "../views/Auth/LoginForm";
+import RegisterForm from "../views/Auth/RegisterForm";
+import ProductWrapper from "../views/Products";
+ 
+interface RouteProps {
+  path?: string
+  element: React.ReactNode
+  children?: RouteProps[]
+}
+const renderRoutes = (routes: RouteProps[], parentPath = '') => {
+  return routes.map(({ path, element, children }, index) => {
+    const uniqueKey = `${parentPath}-${index}`
+    return (
+      <Route key={uniqueKey} path={path} element={element}>
+        {children && renderRoutes(children, uniqueKey)}
+      </Route>
+    )
+  })
+}
 const AppRouter = () => {
-  let routes: RouterProps[] = [
-    { path: AppRoutes.AUTH, component: <AuthWrapper /> },
-    { path: AppRoutes.HOME, component: isAuthenticated(<Home />) },
+  let routes: RouteProps[] = [
+    { element: <AuthWrapper /> , children:  [
+    { path: AppRoutes.REGISTER, element: <RegisterForm /> },
+    { path: AppRoutes.LOGIN, element: <LoginForm /> },
+  ]},
+  {
+    element : <ProductWrapper />, children:[
+      {
+        path: AppRoutes.PRODUCTSLIST,element: <ProductWrapper />
+      }
+    ],
+  }
   ];
   if (Boolean(import.meta.env.VITE_UNDER_DEVELOPMENT)) {
     routes.push({
       path: AppRoutes.APP_COMPONENTS,
-      component: <AppComponents />,
+      element: <AppComponents />,
     });
   }
 
   return (
     <div>
       <BrowserRouter>
-        <Routes>
-          {routes?.map((route, index) => {
-            return (
-              <Route key={index} path={route?.path} element={route?.component}>
-                {route.children &&
-                  route.children.map(childRoute => (
-                    <Route
-                      key={childRoute.path}
-                      path={childRoute.path}
-                      element={childRoute.component}
-                    />
-                  ))}
-              </Route>
-            );
-          })}
-        </Routes>
+          <Routes>{renderRoutes(routes)}</Routes>
       </BrowserRouter>
     </div>
   );

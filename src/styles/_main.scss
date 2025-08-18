@@ -19,7 +19,11 @@ input {
   font-family: 'Roboto', sans-serif !important;
 }
 
-
+.ant-notification-notice-message {
+  font-weight: 300 !important; 
+  line-height: 20px !important;
+  margin-bottom: 2px !important; 
+}
 .avatar-bg-color--1 {
   background-color: #ef6c0033 !important;
   color: #EF6C00 !important

@@ -1,3 +1,97 @@
-.navbar-item {
-    float: right;
+// navbar.module.scss
+.sidebar {
+  width: 50px;
+  background-color: #fff;
+  transition: width 0.3s ease;
+  overflow: hidden;
+  height: 100vh;
+  position: fixed;
+  z-index: 1000;
+  border-right: 1px solid #eaeaea;
+  box-shadow: 0 .188rem 1.88rem rgba(102, 147, 158, .173);
+  .navItem img
+  {
+    opacity: 1;
+    align-items: center;
+    padding: 0px 15px;
+  }
+
+  &:hover {
+    width: 200px;
+
+    .navItem span {
+      opacity: 1;
+      visibility: visible;
+    }
+  }
 }
+.logoImage {
+  width: 1.775rem;         // or your desired size
+  height: 1.775rem;        // or your desired size
+  border-radius: 50%;  // makes it circular
+  object-fit: contain;   // keeps aspect ratio and covers the area
+  border: 0.5px solid #ddd; // optional border
+}
+
+
+.logo {
+  height: 64px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  img {
+    height: 32px;
+  }
+}
+
+.navList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  padding: 11.8px 0;
+  margin: 12px 0;
+  font-size: 16px;
+  cursor: pointer;
+  position: relative;
+  background-color: white;
+
+  svg {
+    font-size: 20px;
+    margin-right: 0;
+    transition: margin 0.3s ease;
+  }
+
+  span {
+    margin-left: 16px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease;
+  }
+  
+  &:active {
+    color: #4b4b4b;
+    border: 2px solid #acaeb1; // Box border around the item
+    border-radius: 2px;
+    border-spacing: 2px;
+    background-color: #b0bbb9; // Light background
+  }
+}
+
+.navItem.active {
+  background-color: #668085; // highlight color
+  color: #21392e;
+  border: 2px solid #668085; // Box border around the item
+  font-weight: 600;
+  span {
+    opacity: 1;
+    font-weight: 600;
+  }
+}
+
