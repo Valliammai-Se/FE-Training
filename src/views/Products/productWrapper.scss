@@ -17,19 +17,99 @@ html, body {
     justify-content: flex-start; // or space-between if you add a search input later
     align-items: center;
     // padding: 20px 40px;
-    padding: 0% 10%;
-    padding-top: 10%;
-    padding-bottom: 5%;
+    padding: 0% 7%;
+    padding-top: 3%;
+    padding-bottom: 2%;
     background-color: #fff;
+     .tabs-pagination {
+    margin-left: auto;
+    .custom-pagination {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  .ant-pagination {
+    flex: none; // keep pagination compact
   }
 
-.table-container {
-  width: 80%;
-  background: white;
-  padding: 0% 10%;
-  table {
-    width: 100%;
-    height: 100%;
-    border-collapse: collapse;
+  .page-info {
+    font-weight: 600;
+    color: #1a1a1a;
   }
+
+  .ant-pagination-item {
+    border: none;
+    background: transparent;
+
+    a {
+      color: #7d7d7d;
+      font-weight: 500;
+    }
+
+    &-active a {
+      color: #0056b3; // highlight color
+      font-weight: 600;
+    }
+  }
+
+  .ant-pagination-prev,
+  .ant-pagination-next,
+  .ant-pagination-jump-prev,
+  .ant-pagination-jump-next {
+    .ant-pagination-item-link {
+      border: none;
+      background: transparent;
+      color: #7d7d7d;
+      font-size: 14px;
+    }
+  }
+}
+
+  }
+  }
+
+.header-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-left: 7%;
+  padding-top: 2%;
+  
+.search-field {
+    width: 100%;
+    display: flex;
+    margin-top: 5px;
+    color : gray;
+  }
+  .page-title {
+    font-size: 24px;
+    font-weight: 600;
+  }
+  /* productWrapper.scss */
+.create-product-btn {
+  background-color: #083259 !important;  /* Ant Design primary blue */
+  border: none;
+  border-radius: 8px;
+  padding: 0 20px;
+  height: 40px;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px; /* space between icon and text */
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+  margin-right: 3%;
+  border-radius: 2;
+
+  &:hover {
+    background-color: #0b3150;  /* lighter blue on hover */
+  }
+
+  &:active {
+    background-color: #06203b;  /* darker blue on click */
+    transform: translateY(0);
+  }
+}
+
 }

@@ -3,5 +3,7 @@ export const ApiRoutes = {
   USER_LOGIN: "/auth/login",
   ATTACHMENTS: "/attachments",
   ATTACHMENTS_SPECIFIC: "/attachments/:id",
-  ATTACHMENT_PRESIGNED_URL: "/attachments/get-presigned-url"
+  ATTACHMENT_PRESIGNED_URL: "/attachments/get-presigned-url",
+  COMPANY: "/image/company",
+  PRODUCTS_LIST: "/metadata/products/statuses"
 };

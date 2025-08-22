@@ -26,8 +26,11 @@ const AuthContext = () => {
     throw new Error(`useMeContext must be used within a MeContextProvider`);
   }
   const [auth, setAuth] = context;
-  
-  const setAuthenticated = (user?: User) => {
+  const [token, setToken] = useState<string | null>(null);
+
+  const setAuthenticated = (token: string, user?: User) => {
+    setToken(token);
+    localStorage.setItem("authToken", token);
     setAuth((auth) => ({
       ...auth,
       authenticated: true,

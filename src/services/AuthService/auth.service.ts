@@ -25,7 +25,7 @@ const UserService = () => {
 				
 				console.log(response);
 				const user = deserialize(User, response.data["user"]);
-				setAuthenticated(user);
+				setAuthenticated(response.data.data.token, user);
 				navigate(AppRoutes.PRODUCTSLIST);
 			
 			})

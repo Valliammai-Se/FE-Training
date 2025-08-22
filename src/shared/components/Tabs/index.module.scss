@@ -1,5 +1,8 @@
 .tabs__component {
-
+.overlay-class {   
+    pointer-events: none; 
+}
+z-index :10;
   .custom-tabs {
     background: transparent;
    
@@ -11,7 +14,7 @@
       font-weight: 500;
       color: #6c7a89;
       transition: all 0.2s ease;
-
+     cursor: pointer;
       &:hover {
         background-color: #e8ecef;
         color: #000;

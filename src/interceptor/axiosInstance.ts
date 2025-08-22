@@ -6,9 +6,10 @@ export const getHeaders = (): any => {
     if (localStorage.getItem('user')) {
         user = JSON.parse(localStorage.getItem('user') || '');
     }
+    const token = localStorage.getItem("authToken");
     headers = {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${(user && user.adminAuthToken) ? user.adminAuthToken : ''}`,
+        'Authorization': `${token}`,
     };
     return headers;
 };

@@ -1,51 +1,43 @@
-import React from 'react';
-import { Modal as CustomModal } from 'antd';
-import styles from './Modal.module.scss';
+import React from "react";
+import { Modal as AntdModal } from "antd";
+import styles from "./Modal.module.scss";
 
 export interface ModalProps {
   children?: React.ReactNode;
   closeModal: () => void;
-  handleOk?: () => void;
-  visible: boolean;
+  handleOk?: () => void | Promise<void>;
+  open: boolean; 
   width?: number;
   title?: string;
-  footer?: JSX.Element[];
+  footer?: React.ReactNode; 
   confirmLoading?: boolean;
 }
 
-/* Pass in the following props: 
-child component, 
-closeModal function,
-open/close state for the modal
-modal Title (optional)
-width (optional)
-footer (optional) - pass array of JSX.Element like buttons for the footer
-handleOk (optional) - pass an async function: to be used for executing async operationsw
-confirmLoading(optional) - Boolean value to set loading indicator for confirm button in a modal
-*/
 const Modal: React.FC<ModalProps> = ({
   children,
   closeModal,
-  visible,
+  handleOk,
+  open,
   title,
   width,
-  handleOk,
   footer,
-  confirmLoading,
-}: ModalProps) => {
+  confirmLoading = false,
+}) => {
   return (
-    <div className={styles['modal-container']}>
-      <CustomModal
-        width={width ?? width}
-        footer={footer ?? footer}
-        title={title ? title : ''}
-        visible={visible}
-        onOk={handleOk ? handleOk : closeModal}
+    <div className={styles["modal-container"]}>
+      <AntdModal
+        open={open} 
+        title={title ?? ""}
+        width={width}
+        footer={footer}
+        onOk={handleOk ?? closeModal}
         onCancel={closeModal}
         confirmLoading={confirmLoading}
+        destroyOnClose
+        centered
       >
         {children}
-      </CustomModal>
+      </AntdModal>
     </div>
   );
 };

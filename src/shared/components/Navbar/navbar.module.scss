@@ -1,6 +1,6 @@
 // navbar.module.scss
 .sidebar {
-  width: 50px;
+  width: 60px;
   background-color: #fff;
   transition: width 0.3s ease;
   overflow: hidden;
@@ -54,8 +54,8 @@
 .navItem {
   display: flex;
   align-items: center;
-  padding: 11.8px 0;
-  margin: 12px 0;
+  padding: 11.8px 5px;
+  margin: 14px 0;
   font-size: 16px;
   cursor: pointer;
   position: relative;

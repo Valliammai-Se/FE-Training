@@ -13,19 +13,18 @@ interface CustomTableProps<T> extends Omit<TableProps<T>, "columns" | "dataSourc
 const Table = <T extends object>({
   headers,
   data,
-  pagination,
   ...props
 }: CustomTableProps<T>) => {
   const [searchParams, setSearchParams] = useSearchParams();
 
   const current = parseNumber(searchParams.get("page") || 1);
-  const pageSize = parseNumber(searchParams.get("pageSize") || 10);
+  const pageSize = parseNumber(searchParams.get("pageSize") || 5);
 
-  const handlePageChange: PaginationProps["onChange"] = (page, size) =>
-    setSearchParams({
-      page: page.toString(),
-      pageSize: size.toString(),
-    });
+  // const handlePageChange: PaginationProps["onChange"] = (page, size) =>
+  //   setSearchParams({
+  //     page: page.toString(),
+  //     pageSize: size.toString(),
+  //   });
 
   // Build columns dynamically from headers
   const columns = headers.map((header) => ({
@@ -46,21 +45,11 @@ const Table = <T extends object>({
   }));
 
   return (
-    <div className={styles.table}>
+    <div className={`${styles.table} ${styles["pagination-left"]}`}>
       <AntTable
         columns={columns}
         dataSource={data}
-        showSorterTooltip={false}
         rowKey={(record, index) => String(index)}
-        pagination={
-          pagination !== false && {
-            current,
-            onChange: handlePageChange,
-            pageSize,
-            showSizeChanger: false,
-            ...pagination,
-          }
-        }
         {...props}
       />
     </div>

@@ -1,31 +1,26 @@
-import React, { ChangeEvent, FC } from "react";
+import React from "react";
+import { Input } from "antd";
+import { SearchOutlined } from "@ant-design/icons";
 import styles from "./searchComponent.module.scss";
-import Search from "antd/lib/input/Search";
-import { SharedComponentsConstants } from "../../../constants/sharedComponents";
 
-interface SearchComponentProps {
-  onSearch: Function;
-  searchValue: string;
-  setSearchValue: Function;
+interface Props {
+  title?: string;
+  onSearch?: (val: string) => void;
 }
 
-const SearchField: FC<SearchComponentProps> = (props) => {
-  const { onSearch, searchValue, setSearchValue } = props;
-
-  const onChange = (event: ChangeEvent<HTMLInputElement>) =>
-    setSearchValue(event.target.value);
-
-  const handleSearch = (searchText: string) => onSearch(searchText);
-
+const SearchField: React.FC<Props> = ({ onSearch }) => {
   return (
-    <div className={styles["search-component"]}>
-      <Search
-        placeholder={SharedComponentsConstants.SEARCH_PLACEHOLDER}
-        value={searchValue}
-        allowClear
-        onChange={onChange}
-        onSearch={handleSearch}
-      />
+    <div className={styles.header}>
+      <div className={styles.searchWrap}>
+        <Input
+          placeholder="Search"
+          allowClear
+          prefix={<SearchOutlined />}
+          onChange={(e) => onSearch?.(e.target.value)}
+          className={styles.searchInput}
+          bordered={false}
+        />
+      </div>
     </div>
   );
 };

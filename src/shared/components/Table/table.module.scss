@@ -69,5 +69,55 @@
 :global(.ant-table-column-sorter-down.active) {
   color: #1890ff; // active arrow color (blue)
 }
+:global(.ant-table-pagination.ant-pagination) {
+    margin-top: -9%; // space below pagination before table
+    margin-bottom: 5%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end; // default: right aligned
+  }
+
+  :global(.ant-pagination-item) {
+    border: none;
+    background: transparent;
+    box-shadow: none;
+    min-width: auto;
+    height: auto;
+    line-height: normal;
+
+    a {
+      color: #4a4a4a;   // normal text color
+      font-weight: 500;
+    }
+  }
+
+  // Hover effect
+  :global(.ant-pagination-item:hover a) {
+    color: #1890ff;
+  }
+
+  // Active page (bold / colored but no box)
+  :global(.ant-pagination-item-active) {
+    background: transparent !important;
+    border: none !important;
+
+    a {
+      color: #1890ff;
+      font-weight: 600;
+    }
+  }
+
+  // Hide prev/next box background
+  :global(.ant-pagination-prev .ant-pagination-item-link),
+  :global(.ant-pagination-next .ant-pagination-item-link) {
+    border: none;
+    background: transparent;
+    color: #4a4a4a;
+  }
+
+  :global(.ant-pagination-prev:hover .ant-pagination-item-link),
+  :global(.ant-pagination-next:hover .ant-pagination-item-link) {
+    color: #1890ff;
+  }
 
 }
