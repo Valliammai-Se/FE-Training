@@ -75,6 +75,22 @@
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 20px;
+        .unit-select {
+          width: 100px;   
+          min-width: 25%;
+        }
+        .net-weight-input{
+           width: 100px;   
+          min-width: 72%;
+        }
+         .weight-wrapper {
+          display: flex;
+          gap: 8px; 
+          grid-column: 1 / 2;
+        }
+        .start-new-row {
+    grid-column: 1 / -1;
+  }
 
 
         input,

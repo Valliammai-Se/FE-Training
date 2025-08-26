@@ -10,6 +10,7 @@ import ProductService from "../../services/ProductService/product.service";
 import ProductListWrapper from "./ProductsListing";
 import ProductCardWrapper from "./ProductsCardsListing";
 import CreateProduct from "./createProduct";
+import { act } from "react-dom/test-utils";
 
 const { getProducts, getCompanyLogo } = ProductService();
 
@@ -18,20 +19,17 @@ const ProductWrapper = () => {
   const [companyLogo, setCompanyLogo] = useState<{ url?: string }>({});
   const [searchValue, setSearchValue] = useState("");
   const [activeTab, setActiveTab] = useState("all");
-  const [currentPage1, setCurrentPage1] = useState(1);
-  const [pageSize1, setPageSize1] = useState(10);
-  const [totalItems1, setTotalItems1] = useState(50);
-  const [totalItems2, setTotalItems2] = useState(50);
-  const [currentPage2, setCurrentPage2] = useState(1);
-  const [pageSize2, setPageSize2] = useState(10);
+  const [products, setProducts] = useState<any>();
   const [isCreateOpen, setIsCreateOpen] = useState(false);
-
+  const [currentPage, setCurrentPage] = useState(1)
 
   useEffect(() => {
     const fetchData = async () => {
       setLoading(true);
       try {
         const logoData = await getCompanyLogo(setLoading);
+        const productData = await getProducts(setLoading, currentPage ?? 1);
+        setProducts(productData);
         setCompanyLogo(logoData);
       } catch (error) {
         console.error("Error loading products:", error);
@@ -41,38 +39,72 @@ const ProductWrapper = () => {
     };
 
     fetchData();
-  }, []); // <-- empty dependency → runs once
+  }, [currentPage, activeTab]); 
 
   const handleSearch = (value: string) => {
     setSearchValue(value);
   };
-   const renderPagination = (
-  current: number,
-  pageSize: number,
-  total: number,
-  onChange: (page: number, size: number) => void
-) => {
-  console.log(pageSize, total)
-  const totalPages = Math.ceil(total / pageSize);
+   const renderPagination = () => {
+   if (!products?.meta) return null;
+   console.log(products.meta);
+  const pageSize = products?.meta?.page_size ?? 10;
+  const totalItems = products?.meta?.total_items ?? 0;
+  const totalPages = Math.ceil(products.meta.total_items / products.meta.page_size);
+  const handleChange = (page: number) => {
+    setCurrentPage(page);
+  };
 
   return (
     <div className="custom-pagination">
       <Pagination
-        current={current}
+        current={currentPage}
         pageSize={pageSize}
-        total={total}
-        onChange={onChange}
+        total={totalItems}
         showSizeChanger={false}
         showQuickJumper={false}
         itemRender={(page, type, originalElement) => {
-          if (type === "prev") return <span>‹</span>;      // single arrow
-          if (type === "next") return <span>›</span>;      // single arrow
-          if (type === "jump-prev") return <span>«</span>; // double arrow
-          if (type === "jump-next") return <span>»</span>; // double arrow
-          return originalElement;
+          if (type === "prev") {
+            return (
+              <span
+                onClick={() =>
+                  currentPage > 1 && handleChange(currentPage - 1)
+                }
+                style={{ cursor: currentPage > 1 ? "pointer" : "not-allowed" }}
+              >
+                ‹
+              </span>
+            );
+          }
+          if (type === "next") {
+            return (
+              <span
+                onClick={() =>
+                  currentPage < totalPages && handleChange(currentPage + 1)
+                }
+                style={{
+                  cursor: currentPage < totalPages ? "pointer" : "not-allowed",
+                }}
+              >
+                ›
+              </span>
+            );
+          }
+          if (type === "jump-prev") return <span>«</span>;
+          if (type === "jump-next") return <span>»</span>;
+          return (
+            <span
+              onClick={() => handleChange(page)}
+              style={{
+                cursor: "pointer",
+                fontWeight: page === currentPage ? "bold" : "normal",
+              }}
+            >
+              {page}
+            </span>
+          );
         }}
       />
-      <span className="page-info">{`${current}/${totalPages}`}</span>
+      <span className="page-info">{`${currentPage}/${totalPages}`}</span>
     </div>
   );
 };
@@ -105,7 +137,7 @@ const ProductWrapper = () => {
       <div className="tabs__component">
         <Tabs
           defaultActiveKey="all"
-          onChange={(val) => setActiveTab(val)}          
+          onChange={(val) => {setActiveTab(val); setCurrentPage(1)}}          
           items={[
             { key: 'all', label: 'All Products', icon: <AppstoreOutlined /> },
             { key: 'review', label: 'In review', icon: <CheckOutlined /> },
@@ -117,19 +149,13 @@ const ProductWrapper = () => {
         />
          <div className="tabs-pagination">
           {activeTab === "all" &&
-            renderPagination(currentPage1, pageSize1, totalItems1, (page, size) => {
-              setCurrentPage1(page);
-              setPageSize1(size);
-            })}
+            renderPagination()}
           {activeTab === "review" &&
-            renderPagination(currentPage2, pageSize2, totalItems2, (page, size) => {
-              setCurrentPage2(page);
-              setPageSize2(size);
-            })}
+            renderPagination()}
         </div>
       </div>
        <div className="tab-content">
-        {activeTab === "all" && <ProductListWrapper page={currentPage1} pageSize={pageSize1} setTotalItems={setTotalItems1}/>}
+        {activeTab === "all" && <ProductListWrapper products={products}/>}
         {activeTab === "review" && <ProductCardWrapper page = {1}/>}
       </div>
     </div>
