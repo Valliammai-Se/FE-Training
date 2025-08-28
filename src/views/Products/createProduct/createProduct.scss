@@ -75,9 +75,24 @@
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 20px;
+        .error-text {
+          font-size: 12px;
+          color: #d32f2f;
+          margin: 2px 0;
+        }
+
+        .error-top {
+          margin-bottom: 2px;
+        }
+
+        .error-bottom {
+          margin-top: 2px;
+        }
+
         .unit-select {
           width: 100px;   
           min-width: 25%;
+          padding-left: 12px;
         }
         .net-weight-input{
            width: 100px;   
@@ -89,10 +104,34 @@
           grid-column: 1 / 2;
         }
         .start-new-row {
-    grid-column: 1 / -1;
+    grid-column: 1 / 1;
   }
-
-
+  .product-desc textarea {
+  width: 100%;        
+  min-height: 60px;  
+  resize: vertical;   
+  box-sizing: border-box;
+}
+.product-desc {
+  grid-column: 1 / -1;   
+}
+.form-grid h3 {
+  grid-column: 1 / -1; 
+  width: 100%;
+}
+.no-wrapper{
+  border: none !important;
+  input{
+    border: none !important;
+  }
+  .ant-picker{
+    padding: 0;
+  }
+  .ant-picker-input
+  {
+    padding-right : 10px
+  }
+}
         input,
         select,
         .ant-select-selector {
